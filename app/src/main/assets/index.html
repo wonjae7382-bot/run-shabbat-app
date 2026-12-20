@@ -850,9 +850,18 @@
     // 3. 실제 나침반 센서 엔진 (부드러운 실시간 DOM 업데이트)
     // =========================================================================
 
-    let compassListening = false;
+   let compassListening = false;
+    let hasAbsoluteSensor = false;
+    let smoothHeading = null;
 
     function handleDeviceOrientation(e) {
+      // 실제 나침반(absolute)이 작동 중이면 일반 상대 센서 신호는 무시
+      if (e.type === 'deviceorientationabsolute' || e.absolute === true) {
+        hasAbsoluteSensor = true;
+      } else if (hasAbsoluteSensor) {
+        return;
+      }
+
       let heading = null;
       if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
         heading = e.webkitCompassHeading;
@@ -860,8 +869,18 @@
         heading = (360 - e.alpha) % 360;
       }
       if (heading === null) return;
+
+      // 각도 튐 방지 (부드러운 이동 보정)
+      if (smoothHeading === null) {
+        smoothHeading = heading;
+      } else {
+        let diff = ((heading - smoothHeading + 540) % 360) - 180;
+        if (Math.abs(diff) < 1) return; // 1도 미만 미세 떨림 무시
+        smoothHeading = (smoothHeading + diff * 0.25 + 360) % 360;
+      }
+
       state.compassSensorActive = true;
-      state.compassHeading = Math.round((heading + 360) % 360);
+      state.compassHeading = Math.round(smoothHeading) % 360;
       updateCompassUI();
     }
 
@@ -872,11 +891,14 @@
       }
       const attach = () => {
         if (!compassListening) {
-          window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
-          window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+          if ('ondeviceorientationabsolute' in window) {
+            window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+          } else {
+            window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+          }
           compassListening = true;
         }
-        if (userTriggered) showToast('🧭 실제 나침반 센서가 연결되었습니다. 폰을 돌려보세요!');
+        if (userTriggered) showToast('🧭 실제 나침반 센서가 연결되었습니다. 폰을 8자로 흔든 뒤 돌려보세요!');
       };
 
       if (typeof DeviceOrientationEvent.requestPermission === 'function') {

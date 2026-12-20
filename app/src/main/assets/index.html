@@ -83,7 +83,6 @@
 
     <!-- 상단 2단 앱바 -->
     <header id="main-header" class="shrink-0 bg-white/95 dark:bg-midnightCard/95 backdrop-blur-md border-b border-slate-200/80 dark:border-midnightBorder z-20">
-      <!-- 1단: 공식 RUN 로고 + 우측 액션 버튼 -->
       <div class="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
         <div id="header-logo-slot" class="flex items-center min-w-0 shrink-0"></div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -100,7 +99,6 @@
         </div>
       </div>
 
-      <!-- 2단: 도시 선택 + 유대력 날짜 + 절기 토글 -->
       <div class="px-4 py-1.5 border-t border-slate-100 dark:border-midnightBorder/70 bg-stoneCream/70 dark:bg-midnightBg/60 flex items-center justify-between gap-2">
         <div class="relative shrink-0">
           <select id="city-select" onchange="changeCity(this.value)" class="appearance-none bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder text-slate-800 dark:text-slate-100 text-[11px] font-bold rounded-full pl-2.5 pr-6 py-1 focus:outline-none focus:border-royalBlue dark:focus:border-amberGold cursor-pointer">
@@ -231,12 +229,12 @@
   </div>
 
   <script>
-    // 배포용 고정 빌드 설정 (편집 버튼 비활성화, 상단 RUN 로고 39px 고정)
+    // 배포용 고정 빌드 설정 (상단 RUN 로고 39px 고정)
     const IS_EXPORTED_BUILD = true;
     const FIXED_LOGO_SIZE = 39;
 
     // =========================================================================
-    // 1. 핵심 데이터 (도시별 샤밧·즈마님, 주간 토라포션, 성경 66권, 시두르, 달력)
+    // 1. 핵심 데이터 (도시별 샤밧·즈마님, 16주 토라포션, 성경 66권, 시두르, 달력)
     // =========================================================================
 
     const CITIES = {
@@ -370,15 +368,155 @@
         torahRange: '출애굽기 6:2 - 9:35', haftarahRange: '에스겔 28:25 - 29:21', britRange: '로마서 9:14 - 18',
         rashiPreview: '하나님께서 모세에게 구원의 네 가지 약속("인도해 내고, 건져내고, 구속하고, 내 백성으로 삼으리라")을 선포하시는 본문입니다.',
         rashiFull: '이 네 가지 구원의 동사는 훗날 유월절 세데르 만찬에서 마시는 네 잔의 포도주의 기원이 됩니다.',
-        hebrewWords: [
-          { word: 'וָאֵרָא (바에라)', meaning: '내가 나타났노라 — 언약을 실제로 성취하시는 여호와 하나님의 신실하심' }
-        ],
+        hebrewWords: [{ word: 'וָאֵרָא (바에라)', meaning: '내가 나타났노라 — 언약을 실제로 성취하시는 여호와 하나님의 신실하심' }],
         verses: {
-          torah: [
-            { id: 'vr-1', ref: '출애굽기 6:6-7', he: 'וְהוֹצֵאתִי אֶתְכֶם מִתַּחַת סִבְלֹת מִצְרָיִם', ko: '내가 애굽 사람의 무거운 짐 밑에서 너희를 빼어 내며 그 고역에서 너희를 건지며 편 팔과 큰 재앙으로 너희를 구속하여 너희로 내 백성을 삼고 나는 너희 하나님이 되리니' }
-          ],
+          torah: [{ id: 'vr-1', ref: '출애굽기 6:6-7', he: 'וְהוֹצֵאתִי אֶתְכֶם מִתַּחַת סִבְלֹת מִצְרָיִם', ko: '내가 애굽 사람의 무거운 짐 밑에서 너희를 빼어 내며 그 고역에서 너희를 건지며 편 팔과 큰 재앙으로 너희를 구속하여 너희로 내 백성을 삼고 나는 너희 하나님이 되리니' }],
           haftarah: [{ id: 'vr-h1', ref: '에스겔 28:25', he: 'בְּקַבְּצִי אֶת־בֵּית יִשְׂרָאֵל מִן־הָעַמִּים', ko: '내가 여러 민족 중에 흩어져 있는 이스라엘 족속을 모으고 그들로 인하여 열국의 목전에서 내 거룩함을 나타낼 때에' }],
           brit: [{ id: 'vr-b1', ref: '로마서 9:15', ko: '내가 긍휼히 여길 자를 긍휼히 여기고 불쌍히 여길 자를 불쌍히 여기리라 하셨으니' }]
+        }
+      },
+      {
+        id: 4, dateLabel: '2027-01-16', koTitle: '보 (들어가라)', enTitle: 'Parashat Bo', heTitle: 'פָּרָשַׁת בֹּא', hebrewDate: '8 Shevat 5787', badge: '🍷 유월절 제정',
+        torahRange: '출애굽기 10:1 - 13:16', haftarahRange: '예레미야 46:13 - 28', britRange: '요한복음 19:31 - 37',
+        rashiPreview: '마지막 세 재앙(메뚜기·흑암·장자 죽음)과 함께 이스라엘의 첫 절기인 유월절(페사흐)과 무교병 규례가 선포됩니다.',
+        rashiFull: '하나님은 모세에게 "바로에게 가라(레크)"가 아니라 "바로에게 들어가라(보)"고 하십니다. 내가 너와 함께 그 자리에 먼저 들어가겠다는 동행의 약속입니다.',
+        hebrewWords: [{ word: 'בֹּא (보)', meaning: '오라, 들어가라 — 두려움의 한복판에 하나님과 함께 발을 내딛는 순종' }],
+        verses: {
+          torah: [{ id: 'bo-1', ref: '출애굽기 12:13', he: 'וְרָאִיתִי אֶת־הַדָּם וּפָסַחְתִּי עֲלֵכֶם', ko: '내가 피를 볼 때에 너희를 넘어가리니 재앙이 너희에게 내려 멸하지 아니하리라' }],
+          haftarah: [{ id: 'bo-h1', ref: '예레미야 46:27', he: 'וְאַתָּה אַל־תִּירָא עַבְדִּי יַעֲקֹב', ko: '내 종 야곱아 두려워 말라 이스라엘아 놀라지 말라 보라 내가 너를 원방에서 구원하며' }],
+          brit: [{ id: 'bo-b1', ref: '고린도전서 5:7', ko: '우리의 유월절 양 곧 그리스도께서 희생이 되셨느니라' }]
+        }
+      },
+      {
+        id: 5, dateLabel: '2027-01-23', koTitle: '베샬라흐 (보내실 때)', enTitle: 'Parashat Beshalach', heTitle: 'פָּרָשַׁת בְּשַׁלַּח', hebrewDate: '15 Shevat 5787', badge: '🌊 홍해의 노래 · 투 비슈바트',
+        torahRange: '출애굽기 13:17 - 17:16', haftarahRange: '사사기 4:4 - 5:31', britRange: '요한계시록 15:1 - 4',
+        rashiPreview: '홍해가 갈라지는 기적과 모세의 노래(쉬라트 하얌), 그리고 광야에서 하늘의 만나와 안식일의 이중 몫이 주어집니다.',
+        rashiFull: '이 주간은 "노래의 샤밧(Shabbat Shira)"으로 불립니다. 앞에는 홍해, 뒤에는 애굽 군대가 추격할 때 하나님은 "너희는 가만히 있어 여호와께서 행하시는 구원을 보라"고 선포하십니다.',
+        hebrewWords: [{ word: 'שִׁירַת הַיָּם (쉬라트 하얌)', meaning: '바다의 노래 — 구원받은 백성이 하나님께 올려드리는 첫 찬양' }],
+        verses: {
+          torah: [{ id: 'bs-1', ref: '출애굽기 14:13-14', he: 'יְהוָה יִלָּחֵם לָכֶם וְאַתֶּם תַּחֲרִשׁוּן', ko: '여호와께서 너희를 위하여 싸우시리니 너희는 가만히 있을찌니라' }],
+          haftarah: [{ id: 'bs-h1', ref: '사사기 5:3', he: 'אָנֹכִי לַיהוָה אָנֹכִי אָשִׁירָה', ko: '나 곧 내가 여호와를 노래할 것이요 이스라엘의 하나님 여호와를 찬송하리로다' }],
+          brit: [{ id: 'bs-b1', ref: '요한계시록 15:3', ko: '하나님의 종 모세의 노래, 어린 양의 노래를 불러 가로되 주 하나님 곧 전능하신 이시여 하시는 일이 크고 기이하시도다' }]
+        }
+      },
+      {
+        id: 6, dateLabel: '2027-01-30', koTitle: '이트로 (이드로)', enTitle: 'Parashat Yitro', heTitle: 'פָּרָשַׁת יִתְרוֹ', hebrewDate: '22 Shevat 5787', badge: '⛰️ 시내산 십계명',
+        torahRange: '출애굽기 18:1 - 20:23', haftarahRange: '이사야 6:1 - 7:6', britRange: '마태복음 5:17 - 20',
+        rashiPreview: '모세의 장인 이드로의 방문과 천부장·백부장 조직, 그리고 시내산에서 온 이스라엘에게 선포되는 십계명이 기록되어 있습니다.',
+        rashiFull: '십계명이 선포되는 본문의 이름이 이방인 제사장 출신인 "이드로"인 이유는, 하나님의 토라가 이스라엘을 넘어 열방까지 구원으로 초청하는 빛임을 보여줍니다.',
+        hebrewWords: [{ word: 'מַמְלֶכֶת כֹּהֲנִים (맘레케트 코하님)', meaning: '제사장 나라 — 거룩한 삶으로 세상을 하나님께 연결하는 부르심' }],
+        verses: {
+          torah: [{ id: 'yt-1', ref: '출애굽기 19:5-6', he: 'וְאַתֶּם תִּהְיוּ־לִי מַמְלֶכֶת כֹּהֲנִים וְגוֹי קָדוֹשׁ', ko: '너희가 내게 대하여 제사장 나라가 되며 거룩한 백성이 되리라' }],
+          haftarah: [{ id: 'yt-h1', ref: '이사야 6:3', he: 'קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ יְהוָה צְבָאוֹת', ko: '거룩하다 거룩하다 거룩하다 만군의 여호와여 그 영광이 온 땅에 충만하도다' }],
+          brit: [{ id: 'yt-b1', ref: '베드로전서 2:9', ko: '오직 너희는 택하신 족속이요 왕 같은 제사장들이요 거룩한 나라요 그의 소유된 백성이니' }]
+        }
+      },
+      {
+        id: 7, dateLabel: '2027-02-06', koTitle: '미쉬파팀 (율례들)', enTitle: 'Parashat Mishpatim', heTitle: 'פָּרָשַׁת מִשְׁפָּטִים', hebrewDate: '29 Shevat 5787', badge: '',
+        torahRange: '출애굽기 21:1 - 24:18', haftarahRange: '예레미야 34:8 - 22', britRange: '마태복음 5:38 - 42',
+        rashiPreview: '시내산 언약 직후, 약자 보호와 배상, 공의로운 재판 등 일상 속 구체적인 사회 정의 규례(미쉬파팀)가 주어집니다.',
+        rashiFull: '이스라엘 백성은 언약의 책을 듣고 "우리가 다 행하고 듣겠나이다(나아세 베니쉬마)"라고 고백하며 순종으로 응답합니다.',
+        hebrewWords: [{ word: 'נַעֲשֶׂה וְנִשְׁמָע (나아세 베니쉬마)', meaning: '우리가 행하고 듣겠나이다 — 이해하기 전에 먼저 신뢰로 순종하는 믿음' }],
+        verses: {
+          torah: [{ id: 'ms-1', ref: '출애굽기 24:7', he: 'כֹּל אֲשֶׁר־דִּבֶּר יְהוָה נַעֲשֶׂה וְנִשְׁמָע', ko: '여호와의 모든 말씀을 우리가 준행하리이다' }],
+          haftarah: [{ id: 'ms-h1', ref: '예레미야 33:25', he: 'אִם־לֹא בְרִיתִי יוֹמָם וָלָיְלָה', ko: '내가 주야와 세운 나의 언약이 서지 아니할 수 없느니라' }],
+          brit: [{ id: 'ms-b1', ref: '히브리서 9:20', ko: '이는 하나님이 너희에게 명하신 언약의 피라 하고' }]
+        }
+      },
+      {
+        id: 8, dateLabel: '2027-02-13', koTitle: '테루마 (예물)', enTitle: 'Parashat Terumah', heTitle: 'פָּרָשַׁת תְּרוּמָה', hebrewDate: '6 Adar I 5787', badge: '⛺ 성막 설계',
+        torahRange: '출애굽기 25:1 - 27:19', haftarahRange: '열왕기상 5:26 - 6:13', britRange: '히브리서 8:1 - 6',
+        rashiPreview: '하나님께서 "내가 그들 중에 거할 성소(미쉬칸)를 지으라" 명하시며 언약궤, 진설병 상, 순금 메노라의 식양을 보여주십니다.',
+        rashiFull: '라쉬는 "성소 안에(베토코)"가 아니라 "그들 안에(베토캄)" 거하겠다는 표현에 주목합니다. 참된 성막은 건물이 아니라 자원하는 마음을 드린 성도들의 삶입니다.',
+        hebrewWords: [{ word: 'וְשָׁכַנְתִּי בְּתוֹכָם (베샤칸티 베토캄)', meaning: '내가 그들 중에 거하리라 — 임마누엘의 원형' }],
+        verses: {
+          torah: [{ id: 'tr-1', ref: '출애굽기 25:8', he: 'וְעָשׂוּ לִי מִקְדָּשׁ וְשָׁכַנְתִּי בְּתוֹכָם', ko: '내가 그들 중에 거할 성소를 그들을 시켜 나를 위하여 짓되' }],
+          haftarah: [{ id: 'tr-h1', ref: '열왕기상 6:13', he: 'וְשָׁכַנְתִּי בְּתוֹךְ בְּנֵי יִשְׂרָאֵל', ko: '내가 또한 이스라엘 자손 가운데 거하며 내 백성 이스라엘을 버리지 아니하리라' }],
+          brit: [{ id: 'tr-b1', ref: '요한복음 1:14', ko: '말씀이 육신이 되어 우리 가운데 거하시매(장막을 치시매)' }]
+        }
+      },
+      {
+        id: 9, dateLabel: '2027-02-20', koTitle: '테차베 (명령하라)', enTitle: 'Parashat Tetzaveh', heTitle: 'פָּרָשַׁת תְּצַוֶּה', hebrewDate: '13 Adar I 5787', badge: '🕯️ 꺼지지 않는 등불',
+        torahRange: '출애굽기 27:20 - 30:10', haftarahRange: '에스겔 43:10 - 27', britRange: '빌립보서 4:10 - 20',
+        rashiPreview: '성막의 메노라를 밝힐 순결한 감람유와 대제사장 아론의 거룩한 예복, 그리고 제사장 위임식 규례가 기록되어 있습니다.',
+        rashiFull: '모세의 이름이 단 한 번도 등장하지 않는 유일한 출애굽기 토라포션으로, 백성을 위해 자신의 이름을 지워달라고 중보했던 모세의 겸손이 스며 있습니다.',
+        hebrewWords: [{ word: 'נֵר תָּמִיד (네르 타미드)', meaning: '항상 켜 두는 등불 — 꺼지지 않는 하나님의 임재와 성도의 기도' }],
+        verses: {
+          torah: [{ id: 'tz-1', ref: '출애굽기 27:20', he: 'שֶׁמֶן זַיִת זָךְ כָּתִית לַמָּאוֹר לְהַעֲלֹת נֵר תָּמִיד', ko: '감람을 찧어낸 순결한 기름을 등불을 위하여 네게로 가져오게 하고 끊이지 말고 등불을 켜되' }],
+          haftarah: [{ id: 'tz-h1', ref: '에스겔 43:12', he: 'זֹאת תּוֹרַת הַבָּיִת', ko: '전의 법은 이러하니라 산꼭대기 지점의 주위는 지극히 거룩하니라' }],
+          brit: [{ id: 'tz-b1', ref: '마태복음 5:16', ko: '이같이 너희 빛을 사람 앞에 비취게 하여 하늘에 계신 너희 아버지께 영광을 돌리게 하라' }]
+        }
+      },
+      {
+        id: 10, dateLabel: '2027-02-27', koTitle: '키 티사 (계수할 때)', enTitle: 'Parashat Ki Tisa', heTitle: 'פָּרָשַׁת כִּי תִשָּׂא', hebrewDate: '20 Adar I 5787', badge: '',
+        torahRange: '출애굽기 30:11 - 34:35', haftarahRange: '열왕기상 18:1 - 39', britRange: '고린도후서 3:7 - 18',
+        rashiPreview: '반 세겔 속전, 안식일 언약의 표징, 금송아지 사건과 모세의 중보, 그리고 하나님의 13가지 긍휼의 성품이 계시됩니다.',
+        rashiFull: '부자나 가난한 자나 동일하게 반 세겔을 드리는 규례는 하나님 앞에서 모든 영혼의 가치가 동등하며 서로 연합해야 온전해짐을 가르칩니다.',
+        hebrewWords: [{ word: 'רַחוּם וְחַנּוּן (라훔 베하눈)', meaning: '자비롭고 은혜로우신 — 죄인도 다시 일으키시는 하나님의 성품' }],
+        verses: {
+          torah: [{ id: 'kt-1', ref: '출애굽기 34:6', he: 'יְהוָה יְהוָה אֵל רַחוּם וְחַנּוּן אֶרֶךְ אַפַּיִם', ko: '여호와로라 여호와로라 자비롭고 은혜롭고 노하기를 더디하고 인자와 진실이 많은 하나님이로라' }],
+          haftarah: [{ id: 'kt-h1', ref: '열왕기상 18:39', he: 'יְהוָה הוּא הָאֱלֹהִים', ko: '여호와 그는 하나님이시로다 여호와 그는 하나님이시로다' }],
+          brit: [{ id: 'kt-b1', ref: '고린도후서 3:18', ko: '우리가 다 수건을 벗은 얼굴로 거울을 보는 것 같이 주의 영광을 보매' }]
+        }
+      },
+      {
+        id: 11, dateLabel: '2027-03-06', koTitle: '바야켈 (모으고)', enTitle: 'Parashat Vayakhel', heTitle: 'פָּרָשַׁת וַיַּקְהֵל', hebrewDate: '27 Adar I 5787', badge: '',
+        torahRange: '출애굽기 35:1 - 38:20', haftarahRange: '열왕기상 7:40 - 50', britRange: '고린도후서 9:6 - 11',
+        rashiPreview: '모세가 온 회중을 모아 안식일 준수를 다시 강조하고, 브살렐과 오홀리압을 중심으로 성막 건축을 시작합니다.',
+        rashiFull: '성막을 짓는 거룩한 일조차 안식일에는 멈추어야 합니다. 안식일은 공간의 성막보다 우선하는 "시간 속의 성막"이기 때문입니다.',
+        hebrewWords: [{ word: 'נְדִיב לִבּוֹ (네디브 리보)', meaning: '마음이 자원하는 자 — 기쁨으로 드리는 헌신' }],
+        verses: {
+          torah: [{ id: 'vk-1', ref: '출애굽기 35:2', he: 'וּבַיּוֹם הַשְּׁבִיעִי יִהְיֶה לָכֶם קֹדֶשׁ שַׁבַּת שַׁבָּתוֹן לַיהוָה', ko: '제 칠일은 너희에게 성일이니 여호와께 특별한 안식일이라' }],
+          haftarah: [{ id: 'vk-h1', ref: '열왕기상 7:51', ko: '솔로몬 왕이 여호와의 전을 위하여 만드는 모든 것을 마친지라' }],
+          brit: [{ id: 'vk-b1', ref: '고린도후서 9:7', ko: '하나님은 즐겨 내는 자를 사랑하시느니라' }]
+        }
+      },
+      {
+        id: 12, dateLabel: '2027-03-13', koTitle: '페쿠데이 (계수들)', enTitle: 'Parashat Pekudei', heTitle: 'פָּרָשַׁת פְקוּדֵי', hebrewDate: '4 Adar II 5787', badge: '✨ 출애굽기 완독 (하자크!)',
+        torahRange: '출애굽기 38:21 - 40:38', haftarahRange: '열왕기상 7:51 - 8:21', britRange: '요한계시록 15:5 - 8',
+        rashiPreview: '성막에 쓰인 모든 예물의 투명한 결산과 함께 성막이 세워지고, 마침내 여호와의 영광이 성막에 충만히 임합니다.',
+        rashiFull: '출애굽기의 마지막은 노예에서 해방된 백성 가운데 하나님의 구름과 불기둥이 머무르며 동행하시는 영광으로 마무리됩니다.',
+        hebrewWords: [{ word: 'כְּבוֹד יְהוָה (케보드 아도나이)', meaning: '여호와의 영광 — 순종으로 세워진 삶 위에 임하는 임재' }],
+        verses: {
+          torah: [{ id: 'pk-1', ref: '출애굽기 40:34', he: 'וּכְבוֹד יְהוָה מָלֵא אֶת־הַמִּשְׁכָּן', ko: '구름이 회막에 덮이고 여호와의 영광이 성막에 충만하매' }],
+          haftarah: [{ id: 'pk-h1', ref: '열왕기상 8:11', ko: '여호와의 영광이 여호와의 전에 가득함이었더라' }],
+          brit: [{ id: 'pk-b1', ref: '에베소서 2:22', ko: '너희도 성령 안에서 하나님의 거하실 처소가 되기 위하여 예수 안에서 함께 지어져 가느니라' }]
+        }
+      },
+      {
+        id: 13, dateLabel: '2027-03-20', koTitle: '바이크라 (부르시고)', enTitle: 'Parashat Vayikra', heTitle: 'פָּרָשַׁת וַיִּקְרָא', hebrewDate: '11 Adar II 5787', badge: '📖 레위기 시작',
+        torahRange: '레위기 1:1 - 5:26', haftarahRange: '이사야 43:21 - 44:23', britRange: '히브리서 10:1 - 14',
+        rashiPreview: '하나님께서 회막에서 모세를 다정하게 부르시며("바이크라"), 하나님께 가까이 나아가는 다섯 가지 제사(코르반)를 가르치십니다.',
+        rashiFull: '제사를 뜻하는 히브리어 "코르반(קָרְבָּן)"은 "가까이 가다(카라브)"에서 유래했습니다. 예배는 의무를 넘어 하나님께 가까이 다가가는 사랑의 교제입니다.',
+        hebrewWords: [{ word: 'קָרְבָּן (코르반)', meaning: '제물, 예물 — 하나님께 가까이 나아가는 통로' }],
+        verses: {
+          torah: [{ id: 'vq-1', ref: '레위기 1:1', he: 'וַיִּקְרָא אֶל־מֹשֶׁה וַיְדַבֵּר יְהוָה אֵלָיו מֵאֹהֶל מוֹעֵד', ko: '여호와께서 회막에서 모세를 부르시고 그에게 일러 가라사대' }],
+          haftarah: [{ id: 'vq-h1', ref: '이사야 43:21', ko: '이 백성은 내가 나를 위하여 지었나니 나의 찬송을 부르게 하려 함이니라' }],
+          brit: [{ id: 'vq-b1', ref: '로마서 12:1', ko: '너희 몸을 하나님이 기뻐하시는 거룩한 산 제사로 드리라 이는 너희의 드릴 영적 예배니라' }]
+        }
+      },
+      {
+        id: 14, dateLabel: '2027-03-27', koTitle: '차브 (명령하라)', enTitle: 'Parashat Tzav', heTitle: 'פָּרָשַׁת צַו', hebrewDate: '18 Adar II 5787', badge: '',
+        torahRange: '레위기 6:1 - 8:36', haftarahRange: '예레미야 7:21 - 8:3', britRange: '마가복음 12:28 - 34',
+        rashiPreview: '제단 위의 불을 항상 꺼지지 않게 지키라는 명령과 감사제(토다), 그리고 아론과 아들들의 제사장 위임식이 기록되어 있습니다.',
+        rashiFull: '번제단 위의 불은 하늘에서 내려왔지만, 그 불이 꺼지지 않도록 매일 아침 나무를 지피는 책임은 사람에게 맡기셨습니다.',
+        hebrewWords: [{ word: 'אֵשׁ תָּמִיד (에쉬 타미드)', meaning: '꺼지지 않는 불 — 매일의 작은 헌신으로 지켜내는 열정' }],
+        verses: {
+          torah: [{ id: 'tv-1', ref: '레위기 6:13', he: 'אֵשׁ תָּמִיד תּוּקַד עַל־הַמִּזְבֵּחַ לֹא תִכְבֶּה', ko: '불은 끊이지 않고 단 위에 피워 꺼지지 않게 할찌니라' }],
+          haftarah: [{ id: 'tv-h1', ref: '예레미야 7:23', ko: '너희는 내 목소리를 들으라 그리하면 나는 너희 하나님이 되겠고 너희는 내 백성이 되리라' }],
+          brit: [{ id: 'tv-b1', ref: '데살로니가전서 5:19', ko: '성령을 소멸치 말며' }]
+        }
+      },
+      {
+        id: 15, dateLabel: '2027-04-03', koTitle: '쉐미니 (여덟째 날)', enTitle: 'Parashat Shemini', heTitle: 'פָּרָשַׁת שְׁמִינִי', hebrewDate: '25 Adar II 5787', badge: '🔥 성막 봉헌',
+        torahRange: '레위기 9:1 - 11:47', haftarahRange: '사무엘하 6:1 - 7:17', britRange: '베드로전서 1:14 - 16',
+        rashiPreview: '칠일 간의 위임식을 마친 여덟째 날, 하늘에서 불이 내려 제물을 태우며 백성이 기뻐하고 정결한 음식 규례(코셔)가 주어집니다.',
+        rashiFull: '레위기 11장의 결론은 "내가 거룩하니 너희도 몸을 구별하여 거룩하게 하라"입니다. 거룩함은 일상의 식탁에서부터 시작됩니다.',
+        hebrewWords: [{ word: 'קְדֹשִׁים תִּהְיוּ (케도쉼 티흐유)', meaning: '너희는 거룩하라 — 하나님의 성품을 닮아 구별된 삶' }],
+        verses: {
+          torah: [{ id: 'sm-1', ref: '레위기 11:45', he: 'וִהְיִיתֶם קְדֹשִׁים כִּי קָדוֹשׁ אָנִי', ko: '내가 거룩하니 너희도 거룩할찌어다' }],
+          haftarah: [{ id: 'sm-h1', ref: '사무엘하 6:14', ko: '다윗이 여호와 앞에서 힘을 다하여 춤을 추는데' }],
+          brit: [{ id: 'sm-b1', ref: '베드로전서 1:16', ko: '기록하였으되 내가 거룩하니 너희도 거룩할찌어다 하셨느니라' }]
         }
       }
     ];
@@ -597,7 +735,9 @@
         events: {
           2: { title: '샤밧 쉐모트 (출애굽기 시작)', type: 'shabbat', desc: '출애굽기의 첫 토라포션 쉐모트를 읽습니다.', weekIdx: 2 },
           9: { title: '샤밧 바에라 · 로쉬 호데쉬 슈바트', type: 'rosh', desc: '슈바트월의 시작과 샤밧이 함께합니다.', weekIdx: 3 },
-          23: { title: '샤밧 베샬라흐 · 투 비슈바트', type: 'feast', desc: '나무의 새해 투 비슈바트(15 Shevat)입니다.', weekIdx: 3 }
+          16: { title: '샤밧 보 (유월절 제정)', type: 'shabbat', desc: '유월절과 출애굽의 밤을 묵상합니다.', weekIdx: 4 },
+          23: { title: '샤밧 베샬라흐 · 투 비슈바트', type: 'feast', desc: '홍해의 노래와 나무의 새해 투 비슈바트(15 Shevat)입니다.', weekIdx: 5 },
+          30: { title: '샤밧 이트로 (십계명)', type: 'shabbat', desc: '시내산에서 십계명이 선포됩니다.', weekIdx: 6 }
         }
       },
       {
@@ -605,8 +745,11 @@
         hebDayFn: (d) => d <= 7 ? `${d + 23} She` : `${d - 7} Ada`,
         hebFullFn: (d) => d <= 7 ? `${d + 23} Shevat 5787` : `${d - 7} Adar I 5787`,
         events: {
+          6: { title: '샤밧 미쉬파팀', type: 'shabbat', desc: '시내산 언약의 율례를 묵상합니다.', weekIdx: 7 },
           8: { title: '로쉬 호데쉬 아달 I', type: 'rosh', desc: '기쁨의 달 아달 I 시작입니다.' },
-          13: { title: '샤밧 테루마', type: 'shabbat', desc: '성막 건축을 위한 자원하는 예물을 묵상합니다.', weekIdx: 3 }
+          13: { title: '샤밧 테루마 (성막 설계)', type: 'shabbat', desc: '성막 건축을 위한 자원하는 예물을 묵상합니다.', weekIdx: 8 },
+          20: { title: '샤밧 테차베', type: 'shabbat', desc: '꺼지지 않는 등불과 제사장 예복을 묵상합니다.', weekIdx: 9 },
+          27: { title: '샤밧 키 티사', type: 'shabbat', desc: '하나님의 13가지 긍휼의 성품을 묵상합니다.', weekIdx: 10 }
         }
       },
       {
@@ -614,8 +757,12 @@
         hebDayFn: (d) => d <= 9 ? `${d + 21} Ad1` : `${d - 9} Ad2`,
         hebFullFn: (d) => d <= 9 ? `${d + 21} Adar I 5787` : `${d - 9} Adar II 5787`,
         events: {
+          6: { title: '샤밧 바야켈', type: 'shabbat', desc: '안식일과 성막 건축의 시작을 묵상합니다.', weekIdx: 11 },
           10: { title: '로쉬 호데쉬 아달 II', type: 'rosh', desc: '부림절이 있는 아달 II 월의 시작입니다.' },
-          23: { title: '부림절 (Purim)', type: 'feast', desc: '에스더서를 낭독하며 구원을 기뻐하는 절기입니다.' }
+          13: { title: '샤밧 페쿠데이 (출애굽기 완독)', type: 'shabbat', desc: '성막에 충만한 여호와의 영광! 하자크!', weekIdx: 12 },
+          20: { title: '샤밧 바이크라 (레위기 시작)', type: 'shabbat', desc: '하나님께 가까이 나아가는 예배를 묵상합니다.', weekIdx: 13 },
+          23: { title: '부림절 (Purim)', type: 'feast', desc: '에스더서를 낭독하며 구원을 기뻐하는 절기입니다.' },
+          27: { title: '샤밧 차브', type: 'shabbat', desc: '제단의 꺼지지 않는 불을 묵상합니다.', weekIdx: 14 }
         }
       }
     ];
@@ -686,6 +833,7 @@
       expandedPrayerId: 'modeh_ani',
       completedPrayers: safeLoad('run_done_prayers_v6', ['modeh_ani']),
       compassHeading: 250,
+      compassSensorActive: false,
       calMonthIdx: 1,
       calSelectedDay: 20,
       isIsraelSchedule: true,
@@ -699,7 +847,90 @@
     const isPro = () => state.plan === 'pro';
 
     // =========================================================================
-    // 3. 공통 유틸리티 (토스트, 푸시 배너, 복사, .ics, 시계)
+    // 3. 실제 나침반 센서 엔진 (부드러운 실시간 DOM 업데이트)
+    // =========================================================================
+
+    let compassListening = false;
+
+    function handleDeviceOrientation(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+        heading = e.webkitCompassHeading;
+      } else if (typeof e.alpha === 'number' && !isNaN(e.alpha)) {
+        heading = (360 - e.alpha) % 360;
+      }
+      if (heading === null) return;
+      state.compassSensorActive = true;
+      state.compassHeading = Math.round((heading + 360) % 360);
+      updateCompassUI();
+    }
+
+    function startCompassSensor(userTriggered) {
+      if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) {
+        if (userTriggered) showToast('이 기기에서는 방향 센서를 지원하지 않습니다.');
+        return;
+      }
+      const attach = () => {
+        if (!compassListening) {
+          window.addEventListener('deviceorientationabsolute', handleDeviceOrientation, true);
+          window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+          compassListening = true;
+        }
+        if (userTriggered) showToast('🧭 실제 나침반 센서가 연결되었습니다. 폰을 돌려보세요!');
+      };
+
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        if (userTriggered) {
+          DeviceOrientationEvent.requestPermission()
+            .then(res => {
+              if (res === 'granted') attach();
+              else showToast('나침반 센서 권한이 거부되었습니다.');
+            })
+            .catch(() => showToast('센서 권한 요청에 실패했습니다.'));
+        }
+      } else {
+        attach();
+      }
+    }
+
+    function updateCompassUI() {
+      const dial = document.getElementById('compass-dial');
+      const needle = document.getElementById('compass-needle');
+      const ring = document.getElementById('compass-ring');
+      const statusBox = document.getElementById('compass-status-box');
+      const slider = document.getElementById('compass-slider');
+      const badge = document.getElementById('compass-sensor-badge');
+      if (!dial || !needle) return;
+
+      const target = getCity().mizrahDeg;
+      const diff = Math.abs(((state.compassHeading - target + 540) % 360) - 180);
+      const aligned = diff <= 8;
+      const needleRot = target - state.compassHeading;
+
+      dial.setAttribute('transform', `rotate(${-state.compassHeading} 110 110)`);
+      needle.setAttribute('transform', `rotate(${needleRot} 110 110)`);
+      const tip = document.getElementById('compass-needle-tip');
+      if (tip) tip.setAttribute('fill', aligned ? '#C99A3B' : '#123B8D');
+
+      if (ring) {
+        ring.setAttribute('stroke-width', aligned ? '4' : '2');
+        ring.setAttribute('class', aligned ? 'text-candleGold' : 'text-slate-300 dark:text-slate-700');
+      }
+      if (statusBox) {
+        statusBox.textContent = aligned
+          ? '✨ 예루살렘 성전산 방향과 일치합니다!'
+          : `현재 방향 ${state.compassHeading}° (예루살렘 ${target}°)`;
+        statusBox.className = `py-2 px-3 rounded-2xl text-xs font-bold ${aligned ? 'bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold border border-[#F5D78E]' : 'bg-slate-100 dark:bg-midnightBg text-slate-500 dark:text-slate-400'}`;
+      }
+      if (slider) slider.value = state.compassHeading;
+      if (badge && state.compassSensorActive) {
+        badge.textContent = '📡 실시간 센서 작동 중';
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+      }
+    }
+
+    // =========================================================================
+    // 4. 공통 유틸리티 (토스트, 푸시 배너, 복사, .ics, 시계)
     // =========================================================================
 
     function showToast(msg) {
@@ -818,7 +1049,7 @@
     }
 
     // =========================================================================
-    // 4. 공식 RUN 로고 (39px 고정) & 메노라 이미지 (menorah.png 고정)
+    // 5. 공식 RUN 로고 (39px 고정) & 메노라 이미지 (menorah.png 고정)
     // =========================================================================
 
     function renderRunLogoSvg() {
@@ -873,7 +1104,7 @@
     }
 
     // =========================================================================
-    // 5. 5개 메인 탭 렌더링
+    // 6. 5개 메인 탭 렌더링
     // =========================================================================
 
     function renderHome() {
@@ -1251,37 +1482,42 @@
         const needleRot = target - state.compassHeading;
         body = `
           <section class="rounded-3xl p-5 bg-white dark:bg-midnightCard border ${aligned ? 'border-candleGold shadow-lg' : 'border-slate-200/80 dark:border-midnightBorder'} shadow-sm space-y-4 text-center">
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-candleGold">MIZRAH COMPASS</div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">예루살렘 성전산 방향 나침반</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${city.name} 기준 · 방위각 <b>${target}° (${city.mizrahDirLabel})</b> · ${city.mizrahDistKm}</p>
+            <div class="space-y-1">
+              <div class="flex items-center justify-center gap-2">
+                <span id="compass-sensor-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${state.compassSensorActive ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30' : 'bg-slate-100 dark:bg-midnightBg text-slate-500 border border-slate-200 dark:border-midnightBorder'}">
+                  ${state.compassSensorActive ? '📡 실시간 센서 작동 중' : '🧭 센서 대기 중'}
+                </span>
+                <button type="button" onclick="startCompassSensor(true)" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">센서 켜기</button>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white pt-1">예루살렘 성전산 방향 나침반</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${city.name} 기준 · 방위각 <b>${target}° (${city.mizrahDirLabel})</b> · ${city.mizrahDistKm}</p>
             </div>
             <div class="relative mx-auto w-52 h-52 flex items-center justify-center">
               <svg viewBox="0 0 220 220" class="w-full h-full">
-                <circle cx="110" cy="110" r="98" fill="none" stroke="currentColor" class="${aligned ? 'text-candleGold' : 'text-slate-300 dark:text-slate-700'}" stroke-width="${aligned ? '4' : '2'}" />
+                <circle id="compass-ring" cx="110" cy="110" r="98" fill="none" stroke="currentColor" class="${aligned ? 'text-candleGold' : 'text-slate-300 dark:text-slate-700'}" stroke-width="${aligned ? '4' : '2'}" />
                 <circle cx="110" cy="110" r="82" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700/70" stroke-width="1" stroke-dasharray="4 4" />
-                <g transform="rotate(${-state.compassHeading} 110 110)">
+                <g id="compass-dial" transform="rotate(${-state.compassHeading} 110 110)">
                   <text x="110" y="28" text-anchor="middle" class="fill-rose-500 font-bold text-[12px]">N</text>
                   <text x="195" y="114" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">E</text>
                   <text x="110" y="200" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">S</text>
                   <text x="25" y="114" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">W</text>
                 </g>
-                <g transform="rotate(${needleRot} 110 110)" style="transition: transform 0.15s ease-out;">
-                  <polygon points="110,32 100,110 120,110" fill="${aligned ? '#C99A3B' : '#123B8D'}" />
+                <g id="compass-needle" transform="rotate(${needleRot} 110 110)">
+                  <polygon id="compass-needle-tip" points="110,32 100,110 120,110" fill="${aligned ? '#C99A3B' : '#123B8D'}" />
                   <polygon points="110,188 102,110 118,110" fill="#64748B" opacity="0.45" />
                   <circle cx="110" cy="110" r="9" fill="#0F172A" stroke="#EAB308" stroke-width="3" />
                 </g>
               </svg>
             </div>
-            <div class="py-2 px-3 rounded-2xl text-xs font-bold ${aligned ? 'bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold border border-[#F5D78E]' : 'bg-slate-100 dark:bg-midnightBg text-slate-500 dark:text-slate-400'}">
+            <div id="compass-status-box" class="py-2 px-3 rounded-2xl text-xs font-bold ${aligned ? 'bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold border border-[#F5D78E]' : 'bg-slate-100 dark:bg-midnightBg text-slate-500 dark:text-slate-400'}">
               ${aligned ? '✨ 예루살렘 성전산 방향과 일치합니다!' : `현재 방향 ${state.compassHeading}° (예루살렘 ${target}°)`}
             </div>
             <div class="space-y-1.5 text-left">
               <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>📱 스마트폰 회전 시뮬레이션</span>
-                <button type="button" onclick="state.compassHeading=${target}; render();" class="text-royalBlue dark:text-amberGold font-bold">자동 맞추기</button>
+                <span>📱 수동 회전 테스트</span>
+                <button type="button" onclick="state.compassHeading=${target}; updateCompassUI();" class="text-royalBlue dark:text-amberGold font-bold">자동 맞추기</button>
               </div>
-              <input type="range" min="0" max="359" value="${state.compassHeading}" oninput="state.compassHeading=Number(this.value); render();" class="w-full cursor-pointer" />
+              <input id="compass-slider" type="range" min="0" max="359" value="${state.compassHeading}" oninput="state.compassHeading=Number(this.value); updateCompassUI();" class="w-full cursor-pointer" />
             </div>
           </section>
         `;
@@ -1292,7 +1528,7 @@
           <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder">
             <button type="button" onclick="state.siddurSubTab='prayers'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'prayers' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">🙏 스마트 기도서</button>
             <button type="button" onclick="state.siddurSubTab='zmanim'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'zmanim' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">⏰ 즈마님 시간표</button>
-            <button type="button" onclick="state.siddurSubTab='compass'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'compass' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">🧭 예루살렘 나침반</button>
+            <button type="button" onclick="state.siddurSubTab='compass'; render(); startCompassSensor(false);" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'compass' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">🧭 예루살렘 나침반</button>
           </div>
           ${body}
         </div>
@@ -1398,7 +1634,7 @@
     }
 
     // =========================================================================
-    // 6. 모달 (멤버십/페이월, 설정/알람 센터, 묵상 노트, 성경 선택기)
+    // 7. 모달 (멤버십/페이월, 설정/알람 센터, 묵상 노트, 성경 선택기)
     // =========================================================================
 
     function openModal(html) {
@@ -1619,7 +1855,7 @@
     }
 
     // =========================================================================
-    // 7. 이벤트 핸들러
+    // 8. 이벤트 핸들러
     // =========================================================================
 
     function switchTab(tab) {
@@ -1628,6 +1864,7 @@
       if (tab !== 'bible' && state.focusMode) state.focusMode = false;
       toggleReaderPopover(false);
       render();
+      if (tab === 'siddur' && state.siddurSubTab === 'compass') startCompassSensor(false);
       const main = document.getElementById('app-content');
       if (main) main.scrollTop = 0;
       updateBibleProgress();
@@ -1787,7 +2024,7 @@
     }
 
     // =========================================================================
-    // 8. 메인 렌더 & 안전한 DOMContentLoaded 초기화
+    // 9. 메인 렌더 & 안전한 DOMContentLoaded 초기화
     // =========================================================================
 
     function render() {

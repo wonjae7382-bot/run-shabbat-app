@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUN · 샤밧 · 토라포션 · 시두르</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+            serif: ['Noto Serif KR', 'serif'],
+            hebrew: ['Frank Ruhl Libre', 'serif'],
+          },
+          colors: {
+            stoneCream: '#FAF8F5',
+            royalBlue: '#123B8D',
+            candleGold: '#C99A3B',
+            amberGold: '#EAB308',
+            midnightBg: '#0F172A',
+            midnightCard: '#1E293B',
+            midnightBorder: '#334155',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Noto Sans KR', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tap-scale { transition: transform 0.12s ease; }
+    .tap-scale:active { transform: scale(0.97); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translate(-50%, -16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .animate-push { animation: slideDown 0.26s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) translateY(0); opacity: 0.92; }
+      50% { transform: scale(1.06) translateY(-1px); opacity: 1; }
+    }
+    .candle-flame { animation: flameFlicker 2.4s ease-in-out infinite; }
+    @keyframes gentleHalo {
+      0%, 100% { transform: translateX(-50%) scale(0.97); opacity: 0.78; }
+      50% { transform: translateX(-50%) scale(1.04); opacity: 1; }
+    }
+    .menorah-halo { animation: gentleHalo 3.4s ease-in-out infinite; }
+    @keyframes twinkleDot {
+      0%, 100% { transform: scale(0.6); opacity: 0.3; }
+      50% { transform: scale(1.15); opacity: 0.95; }
+    }
+    .menorah-star { animation: twinkleDot 2.3s ease-in-out infinite; }
+    input[type="range"] { accent-color: #C99A3B; }
+  </style>
+</head>
+<body class="bg-slate-200 dark:bg-[#060B16] text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-0 sm:p-4 transition-colors duration-300">
+
+  <!-- 모바일 앱 프레임 (최대 폭 412px) -->
+  <div id="phone-frame" class="relative w-full max-w-[412px] h-screen sm:h-[850px] sm:max-h-[94vh] bg-stoneCream dark:bg-midnightBg sm:rounded-[38px] sm:border-[6px] sm:border-slate-800 dark:sm:border-slate-700 shadow-2xl flex flex-col overflow-hidden transition-colors duration-300">
+
+    <!-- 상단 푸시 알림 미리보기 배너 -->
+    <div id="push-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[380px] rounded-2xl p-3 bg-slate-900/95 backdrop-blur-md border border-amberGold/50 text-white shadow-2xl animate-push">
+      <div class="flex items-start gap-2.5">
+        <span class="text-lg shrink-0 mt-0.5">🕯️</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-amberGold">RUN 샤밧 & 시두르 알림</span>
+            <span class="text-[10px] text-slate-400">방금 전</span>
+          </div>
+          <p id="push-banner-text" class="text-xs text-slate-100 mt-0.5 leading-snug"></p>
+        </div>
+        <button type="button" onclick="hidePushBanner()" class="text-slate-400 hover:text-white text-xs px-1">✕</button>
+      </div>
+    </div>
+
+    <!-- 상단 2단 앱바 -->
+    <header id="main-header" class="shrink-0 bg-white/95 dark:bg-midnightCard/95 backdrop-blur-md border-b border-slate-200/80 dark:border-midnightBorder z-20">
+      <!-- 1단: 공식 RUN 로고 + 우측 액션 버튼 -->
+      <div class="px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+        <div id="header-logo-slot" class="flex items-center min-w-0 shrink-0"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openNotesModal()" aria-label="묵상 노트" class="tap-scale relative p-1.5 rounded-full bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-sm leading-none">
+            <span>📝</span>
+            <span id="header-note-badge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-[9px] font-bold flex items-center justify-center">1</span>
+          </button>
+          <button type="button" id="header-pro-btn" onclick="openPaywallModal()" aria-label="멤버십" class="tap-scale px-2.5 py-1.5 rounded-full text-[10px] font-bold border flex items-center gap-1 leading-none">
+            <span>👑</span><span id="header-pro-label">무료</span>
+          </button>
+          <button type="button" onclick="openSettingsModal()" aria-label="설정 및 알람 센터" class="tap-scale p-1.5 rounded-full bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-sm leading-none">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2단: 도시 선택 + 유대력 날짜 + 절기 토글 -->
+      <div class="px-4 py-1.5 border-t border-slate-100 dark:border-midnightBorder/70 bg-stoneCream/70 dark:bg-midnightBg/60 flex items-center justify-between gap-2">
+        <div class="relative shrink-0">
+          <select id="city-select" onchange="changeCity(this.value)" class="appearance-none bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder text-slate-800 dark:text-slate-100 text-[11px] font-bold rounded-full pl-2.5 pr-6 py-1 focus:outline-none focus:border-royalBlue dark:focus:border-amberGold cursor-pointer">
+            <option value="gunpo">📍 군포/서울</option>
+            <option value="jerusalem">📍 예루살렘</option>
+            <option value="haifa">📍 하이파</option>
+            <option value="telaviv">📍 텔아비브</option>
+          </select>
+          <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[9px] text-slate-400">▾</span>
+        </div>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-[11px] font-semibold text-royalBlue dark:text-amberGold truncate">10 Tevet 5787</span>
+          <button type="button" onclick="toggleHolidayBanner()" class="tap-scale shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-amberGold/15 text-slate-700 dark:text-amberGold border border-slate-200 dark:border-amberGold/30">🕎 절기</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- RUN 로고 실시간 설정 플로팅 바 (헤더를 가리지 않고 바로 아래 표시) -->
+    <div id="logo-editor-bar" class="hidden shrink-0 z-20 bg-white/98 dark:bg-midnightCard/98 border-b border-royalBlue/20 dark:border-amberGold/35 px-4 py-3 shadow-md space-y-2.5 animate-fade-in">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-royalBlue dark:text-amberGold">🎨 RUN 로고 설정</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="triggerLogoUpload()" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">📁 로고 이미지 변경</button>
+          <button type="button" onclick="resetCustomLogo()" class="tap-scale px-2 py-1 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-midnightBg text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-midnightBorder">기본 복원</button>
+          <button type="button" onclick="toggleLogoEditorBar(false)" class="w-6 h-6 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs flex items-center justify-center">✕</button>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">로고 크기 (26px ~ 76px)</span>
+          <span id="logo-bar-size-val" class="font-bold text-royalBlue dark:text-amberGold tabular-nums">44px</span>
+        </div>
+        <input id="logo-bar-slider" type="range" min="26" max="76" value="44" oninput="setLogoSize(Number(this.value))" class="w-full cursor-pointer" />
+      </div>
+      <div class="flex items-center justify-between pt-0.5">
+        <span class="text-[11px] text-slate-600 dark:text-slate-300">✨ 여백 자동 제거 & 흰배경 투명화</span>
+        <button type="button" id="logo-trim-toggle" onclick="toggleAutoTrimLogo()" class="tap-scale px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">ON</button>
+      </div>
+    </div>
+
+    <!-- 성경 탭 전용 슬림 상단 바 + 2px 골드 스크롤 진행률 바 -->
+    <div id="bible-sticky-bar" class="hidden shrink-0 z-20 bg-white/95 dark:bg-midnightCard/95 backdrop-blur-md border-b border-slate-200/80 dark:border-midnightBorder">
+      <div class="px-3.5 py-2 flex items-center justify-between gap-2">
+        <button type="button" onclick="openBiblePickerModal()" class="tap-scale inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-xs font-bold text-slate-900 dark:text-white">
+          <span>📖</span>
+          <span id="bible-bar-label">창세기 1장</span>
+          <span class="text-[10px] text-slate-400">▾</span>
+        </button>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="toggleReaderPopover()" class="tap-scale px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-slate-700 dark:text-slate-200">Aa</button>
+          <button type="button" onclick="copyCurrentBible()" aria-label="복사" class="tap-scale px-2 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">📋</button>
+          <button type="button" id="bible-bookmark-btn" onclick="toggleChapterBookmark()" aria-label="북마크" class="tap-scale px-2 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">🔖</button>
+        </div>
+      </div>
+      <div class="w-full h-[2px] bg-slate-200/70 dark:bg-slate-800 overflow-hidden">
+        <div id="bible-progress-bar" class="h-full bg-candleGold dark:bg-amberGold transition-all duration-150" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- 성경 독서 설정 팝오버 (Aa) -->
+    <div id="reader-popover" class="hidden absolute top-[102px] right-3.5 z-30 w-64 rounded-2xl p-3.5 bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder shadow-2xl space-y-3 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-slate-900 dark:text-white">독서 화면 설정</span>
+        <button type="button" onclick="toggleReaderPopover(false)" class="text-slate-400 text-xs">✕</button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <span>글자 크기</span>
+          <span id="pop-font-val" class="font-bold text-royalBlue dark:text-amberGold">16px</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="changeFontSizePx(-1)" class="tap-scale py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">가 -</button>
+          <button type="button" onclick="changeFontSizePx(1)" class="tap-scale py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">가 +</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="text-[11px] text-slate-500 dark:text-slate-400">줄 간격 (행간)</div>
+        <div class="grid grid-cols-3 gap-1.5" id="pop-lh-group"></div>
+      </div>
+      <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-midnightBorder">
+        <div>
+          <div class="text-xs font-bold">집중 독서 모드</div>
+          <div class="text-[10px] text-slate-400">상·하단 바 숨김</div>
+        </div>
+        <button type="button" id="pop-focus-btn" onclick="toggleFocusMode()" class="tap-scale px-2.5 py-1 rounded-full text-[11px] font-bold"></button>
+      </div>
+    </div>
+
+    <!-- 메인 스크롤 컨텐츠 영역 -->
+    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar relative"></main>
+
+    <!-- 성경 구절 선택 시 하단 플로팅 미니 액션 바 -->
+    <div id="verse-action-bar" class="hidden absolute bottom-[112px] left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[376px] rounded-2xl px-3 py-2 bg-slate-900/95 border border-amberGold/40 text-white shadow-2xl flex items-center justify-between gap-2 animate-fade-in">
+      <span id="verse-action-ref" class="text-[11px] font-bold text-amberGold truncate max-w-[96px]">창세기 1:1</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="actionHighlightSelectedVerse()" class="tap-scale px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">형광펜</button>
+        <button type="button" onclick="actionCopySelectedVerse()" class="tap-scale px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 text-slate-100">복사</button>
+        <button type="button" onclick="actionNoteSelectedVerse()" class="tap-scale px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amberGold text-slate-950">묵상 저장</button>
+        <button type="button" onclick="clearSelectedVerse()" class="p-1 text-slate-400 hover:text-white text-xs">✕</button>
+      </div>
+    </div>
+
+    <!-- 집중 모드 해제 플로팅 버튼 -->
+    <button type="button" id="exit-focus-btn" onclick="toggleFocusMode()" class="hidden absolute bottom-5 right-4 z-30 tap-scale px-3.5 py-2 rounded-full bg-slate-900/90 dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold shadow-xl">
+      ✕ 집중 모드 해제
+    </button>
+
+    <!-- 하단 고정 영역 (AdMob 배너 + 5탭 내비게이션) -->
+    <div id="bottom-chrome" class="shrink-0 z-20">
+      <div id="admob-banner" class="bg-slate-100 dark:bg-[#0B1222] border-t border-slate-200 dark:border-midnightBorder px-3 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0 px-1.5 py-0.5 text-[9px] font-bold rounded bg-amber-500/20 text-amber-800 dark:text-amberGold border border-amber-500/30">AD</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Google AdMob 배너 (민감 카테고리 필터링 적용)</span>
+        </div>
+        <button type="button" onclick="openPaywallModal('adfree')" class="tap-scale shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white dark:bg-midnightCard text-slate-700 dark:text-amberGold border border-slate-300 dark:border-amberGold/30">
+          광고 제거
+        </button>
+      </div>
+
+      <nav class="bg-white/95 dark:bg-midnightCard/95 backdrop-blur-md border-t border-slate-200/80 dark:border-midnightBorder px-1 pt-1.5 pb-2.5">
+        <div class="grid grid-cols-5 gap-0.5">
+          <button type="button" onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-colors">
+            <span class="text-base leading-none mb-1">🕯️</span>
+            <span class="text-[10px] font-bold whitespace-nowrap">홈</span>
+          </button>
+          <button type="button" onclick="switchTab('torah')" data-tab="torah" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-colors">
+            <span class="text-base leading-none mb-1">📜</span>
+            <span class="text-[10px] font-bold whitespace-nowrap">토라</span>
+          </button>
+          <button type="button" onclick="switchTab('bible')" data-tab="bible" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-colors">
+            <span class="text-base leading-none mb-1">📖</span>
+            <span class="text-[10px] font-bold whitespace-nowrap">성경</span>
+          </button>
+          <button type="button" onclick="switchTab('siddur')" data-tab="siddur" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-colors">
+            <span class="text-base leading-none mb-1">🙏</span>
+            <span class="text-[10px] font-bold whitespace-nowrap">시두르</span>
+          </button>
+          <button type="button" onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl transition-colors">
+            <span class="text-base leading-none mb-1">📅</span>
+            <span class="text-[10px] font-bold whitespace-nowrap">달력</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 모달 컨테이너 -->
+    <div id="modal-root" class="hidden absolute inset-0 z-40 bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"></div>
+
+    <!-- 이미지 업로드용 숨김 파일 입력 -->
+    <input id="menorah-file-input" type="file" accept="image/*" class="hidden" onchange="handleMenorahUpload(event)" />
+    <input id="logo-file-input" type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 absolute bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap max-w-[90%] truncate"></div>
+  </div>
+
+  <script>
+    // 완성본 내보내기 시 자동으로 치환되는 빌드 플래그 및 임베디드 이미지
+    const IS_EXPORTED_BUILD = false;
+    const EMBEDDED_MENORAH_DATA_URL = "";
+    const EMBEDDED_LOGO_DATA_URL = "";
+    const EMBEDDED_LOGO_SIZE = 44;
+    const EMBEDDED_MENORAH_SIZE = 144;
+
+    // =========================================================================
+    // 1. 핵심 데이터 (도시별 샤밧·즈마님, 주간 토라포션, 성경 66권, 시두르, 달력)
+    // =========================================================================
+
+    const CITIES = {
+      gunpo: {
+        id: 'gunpo', name: '군포/서울', offsetLabel: '일몰 18분 전',
+        candleTime: '오후 5:02', havdalahTime: '오후 6:03',
+        shabbatStartIso: '2026-12-25T17:02:00+09:00',
+        mizrahDeg: 285, mizrahDirLabel: '서북서 (WNW)', mizrahDistKm: '8,070km',
+        zmanim: [
+          { id: 'alot', name: '동틀 녘', he: 'עֲלוֹת הַשַּׁחַר', time: '06:21', min: 381, desc: '아침 기도와 율법 준수가 시작되는 시각' },
+          { id: 'netz', name: '일출', he: 'נֵץ הַחַמָּה', time: '07:43', min: 463, desc: '가장 이상적인 아침 기도(샤하리트) 시작 시각' },
+          { id: 'shema', name: '아침 쉐마 마감', he: 'סוֹף זְמַן קְרִיאַת שְׁמַע', time: '10:08', min: 608, desc: '아침 쉐마(신명기 6:4) 암송 마감 시각' },
+          { id: 'tefilah', name: '아침 기도 마감', he: 'סוֹף זְמַן תְּפִלָּה', time: '10:56', min: 656, desc: '아침 기도(샤하리트) 아미다 마감 시각' },
+          { id: 'chatzot', name: '정오', he: 'חֲצוֹת', time: '12:31', min: 751, desc: '태양이 정남쪽에 위치하는 한낮의 중심 시각' },
+          { id: 'mincha', name: '이른 민하', he: 'מִנְחָה גְדוֹלָה', time: '13:01', min: 781, desc: '오후 기도(민하)를 드릴 수 있는 시작 시각' },
+          { id: 'shkiah', name: '일몰', he: 'שְׁקִיעָה', time: '17:20', min: 1040, desc: '해가 지며 오후 기도가 마감되는 시각' },
+          { id: 'tzeit', name: '별 뜸 / 저녁 시작', he: 'צֵאת הַכּוֹכָבִים', time: '18:02', min: 1082, desc: '별 3개가 보이며 저녁 기도(아르비트)가 시작되는 시각' }
+        ]
+      },
+      jerusalem: {
+        id: 'jerusalem', name: '예루살렘', offsetLabel: '일몰 40분 전',
+        candleTime: '오후 4:03', havdalahTime: '오후 5:22',
+        shabbatStartIso: '2026-12-25T16:03:00+02:00',
+        mizrahDeg: 0, mizrahDirLabel: '성전산 중심 (0°)', mizrahDistKm: '0km (현지)',
+        zmanim: [
+          { id: 'alot', name: '동틀 녘', he: 'עֲלוֹת הַשַּׁחַר', time: '05:18', min: 318, desc: '아침 기도 시작' },
+          { id: 'netz', name: '일출', he: 'נֵץ הַחַמָּה', time: '06:34', min: 394, desc: '예루살렘 성전산 일출' },
+          { id: 'shema', name: '아침 쉐마 마감', he: 'סוֹף זְמַן קְרִיאַת שְׁמַע', time: '09:05', min: 545, desc: '아침 쉐마 마감' },
+          { id: 'tefilah', name: '아침 기도 마감', he: 'סוֹף זְמַן תְּפִלָּה', time: '09:56', min: 596, desc: '샤하리트 마감' },
+          { id: 'chatzot', name: '정오', he: 'חֲצוֹת', time: '11:37', min: 697, desc: '예루살렘 정오' },
+          { id: 'mincha', name: '이른 민하', he: 'מִנְחָה גְדוֹלָה', time: '12:07', min: 727, desc: '오후 기도 시작' },
+          { id: 'shkiah', name: '일몰', he: 'שְׁקִיעָה', time: '16:43', min: 1003, desc: '일몰 시각' },
+          { id: 'tzeit', name: '별 뜸 / 저녁 시작', he: 'צֵאת הַכּוֹכָבִים', time: '17:22', min: 1042, desc: '저녁 기도 시작' }
+        ]
+      },
+      haifa: {
+        id: 'haifa', name: '하이파', offsetLabel: '일몰 30분 전',
+        candleTime: '오후 4:10', havdalahTime: '오후 5:20',
+        shabbatStartIso: '2026-12-25T16:10:00+02:00',
+        mizrahDeg: 171, mizrahDirLabel: '남쪽 (S)', mizrahDistKm: '118km',
+        zmanim: [
+          { id: 'alot', name: '동틀 녘', he: 'עֲלוֹת הַשַּׁחַר', time: '05:21', min: 321, desc: '아침 기도 시작' },
+          { id: 'netz', name: '일출', he: 'נֵץ הַחַמָּה', time: '06:38', min: 398, desc: '일출 시각' },
+          { id: 'shema', name: '아침 쉐마 마감', he: 'סוֹף זְמַן קְרִיאַת שְׁמַע', time: '09:08', min: 548, desc: '아침 쉐마 마감' },
+          { id: 'tefilah', name: '아침 기도 마감', he: 'סוֹף זְמַן תְּפִלָּה', time: '09:58', min: 598, desc: '샤하리트 마감' },
+          { id: 'chatzot', name: '정오', he: 'חֲצוֹת', time: '11:39', min: 699, desc: '정오' },
+          { id: 'mincha', name: '이른 민하', he: 'מִנְחָה גְדוֹלָה', time: '12:09', min: 729, desc: '오후 기도 시작' },
+          { id: 'shkiah', name: '일몰', he: 'שְׁקִיעָה', time: '16:40', min: 1000, desc: '일몰' },
+          { id: 'tzeit', name: '별 뜸 / 저녁 시작', he: 'צֵאת הַכּוֹכָבִים', time: '17:20', min: 1040, desc: '저녁 기도 시작' }
+        ]
+      },
+      telaviv: {
+        id: 'telaviv', name: '텔아비브', offsetLabel: '일몰 20분 전',
+        candleTime: '오후 4:22', havdalahTime: '오후 5:23',
+        shabbatStartIso: '2026-12-25T16:22:00+02:00',
+        mizrahDeg: 118, mizrahDirLabel: '동남동 (ESE)', mizrahDistKm: '54km',
+        zmanim: [
+          { id: 'alot', name: '동틀 녘', he: 'עֲלוֹת הַשַּׁחַר', time: '05:20', min: 320, desc: '아침 기도 시작' },
+          { id: 'netz', name: '일출', he: 'נֵץ הַחַמָּה', time: '06:36', min: 396, desc: '일출 시각' },
+          { id: 'shema', name: '아침 쉐마 마감', he: 'סוֹף זְמַן קְרִיאַת שְׁמַע', time: '09:07', min: 547, desc: '아침 쉐마 마감' },
+          { id: 'tefilah', name: '아침 기도 마감', he: 'סוֹף זְמַן תְּפִלָּה', time: '09:57', min: 597, desc: '샤하리트 마감' },
+          { id: 'chatzot', name: '정오', he: 'חֲצוֹת', time: '11:39', min: 699, desc: '정오' },
+          { id: 'mincha', name: '이른 민하', he: 'מִנְחָה גְדוֹלָה', time: '12:09', min: 729, desc: '오후 기도 시작' },
+          { id: 'shkiah', name: '일몰', he: 'שְׁקִיעָה', time: '16:42', min: 1002, desc: '일몰' },
+          { id: 'tzeit', name: '별 뜸 / 저녁 시작', he: 'צֵאת הַכּוֹכָבִים', time: '17:23', min: 1043, desc: '저녁 기도 시작' }
+        ]
+      }
+    };
+
+    const TORAH_WEEKS = [
+      {
+        id: 0, dateLabel: '2026-12-19', koTitle: '바이가쉬 (다가감)', enTitle: 'Parashat Vayigash', heTitle: 'פָּרָשַׁת וַיִּגַּשׁ', hebrewDate: '9 Tevet 5787', badge: '',
+        torahRange: '창세기 44:18 - 47:27', haftarahRange: '에스겔 37:15 - 37:28', britRange: '에베소서 2:11 - 22',
+        rashiPreview: '유다가 요셉에게 가까이 다가간("바이가쉬") 것은 베냐민을 대신해 자신을 내어놓는 완전한 회개와 중보의 결단이었습니다.',
+        rashiFull: '라쉬(Rashi)는 유다의 "다가감"이 전쟁, 화해, 기도 세 가지 의미를 모두 담고 있다고 주석합니다. 과거 요셉을 팔았던 유다가 이제 동생을 위해 스스로 종이 되겠다고 나설 때, 요셉은 형들의 진정한 회개(테슈바)를 확인하고 눈물로 화해합니다.',
+        hebrewWords: [
+          { word: 'וַיִּגַּשׁ (바이가쉬)', meaning: '그가 가까이 다가갔다 — 책임을 회피하지 않고 문제의 중심으로 걸어 들어가는 용기' },
+          { word: 'תְּשׁוּבָה (테슈바)', meaning: '돌이킴, 회개 — 동일한 시험 앞에서 과거와 완전히 다른 선택을 내리는 것' }
+        ],
+        verses: {
+          torah: [
+            { id: 'vg-1', ref: '창세기 44:18', he: 'וַיִּגַּשׁ אֵלָיו יְהוּדָה וַיֹּאמֶר בִּי אֲדֹנִי', ko: '유다가 그에게 가까이 가서 가로되 내 주여 청컨대 종으로 내 주의 귀에 한 말씀을 고하게 하소서 주의 종에게 노하지 마옵소서 주는 바로와 같으심이니이다' },
+            { id: 'vg-2', ref: '창세기 45:5', he: 'וְעַתָּה אַל־תֵּעָצְבוּ וְאַל־יִחַר בְּעֵינֵיכֶם כִּי־מְכַרְתֶּם אֹתִי הֵנָּה', ko: '당신들이 나를 이곳에 팔았으므로 근심하지 마소서 한탄하지 마소서 하나님이 생명을 구원하시려고 나를 당신들 앞서 보내셨나이다' }
+          ],
+          haftarah: [{ id: 'vg-h1', ref: '에스겔 37:17', he: 'וְקָרַב אֹתָם אֶחָד אֶל־אֶחָד לְךָ לְעֵץ אֶחָד', ko: '그 막대기들을 서로 연합하여 하나가 되게 하라 네 손에서 둘이 하나가 되리라' }],
+          brit: [{ id: 'vg-b1', ref: '에베소서 2:14', ko: '그는 우리의 화평이신지라 둘로 하나를 만드사 중간에 막힌 담을 허시고' }]
+        }
+      },
+      {
+        id: 1, dateLabel: '2026-12-26', koTitle: '바예히 (살았더라)', enTitle: 'Parashat Vayechi', heTitle: 'פָּרָשַׁת וַיְחִי', hebrewDate: '16 Tevet 5787', badge: '✨ 창세기 완독 (하자크!)',
+        torahRange: '창세기 47:28 - 50:26', haftarahRange: '열왕기상 2:1 - 2:12', britRange: '요한복음 19:31-42 / 히브리서 11:21-22',
+        rashiPreview: '야곱의 죽음을 다루는 본문이 왜 "살았더라(바예히)"로 시작하며, 토라 두루마리에서 단락 여백이 없이 닫혀(세투마) 있을까요?',
+        rashiFull: '라쉬(Rashi)는 바예히 단락이 여백 없이 닫혀 있는 이유를 "야곱이 죽자 이스라엘 백성의 눈과 마음이 애굽의 고역으로 인해 닫혔기 때문"이라고 설명합니다. 그럼에도 제목이 "살았더라"인 이유는 그의 믿음과 축복이 열두 지파 안에서 영원히 살아 숨 쉬기 때문입니다.',
+        hebrewWords: [
+          { word: 'וַיְחִי (바예히)', meaning: '그가 살았다 — 육체의 죽음을 넘어 믿음의 유산이 다음 세대에 이어짐' },
+          { word: 'חֲזַק חֲזַק וְנִתְחַזֵּק (하자크!)', meaning: '강하라, 강하라, 우리가 함께 강하여지리라! — 모세오경 한 권을 완독할 때의 축복' }
+        ],
+        verses: {
+          torah: [
+            { id: 'vy-1', ref: '창세기 47:28', he: 'וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם שְׁבַע עֶשְׂרֵה שָׁנָה', ko: '야곱이 애굽 땅에 십 칠년을 거하였으니 그의 수가 일백 사십 칠세라' },
+            { id: 'vy-2', ref: '창세기 49:10', he: 'לֹא־יָסוּר שֵׁבֶט מִיהוּדָה וּמְחֹקֵק מִבֵּין רַגְלָיו עַד כִּי־יָבֹא שִׁילֹה', ko: '홀이 유다를 떠나지 아니하며 치리자의 지팡이가 그 발 사이에서 떠나지 아니하시기를 실로가 오시기까지 미치리니 그에게 모든 백성이 복종하리로다' },
+            { id: 'vy-3', ref: '창세기 50:20', he: 'וְאַתֶּם חֲשַׁבְתֶּם עָלַי רָעָה אֱלֹהִים חֲשָׁבָהּ לְטֹבָה', ko: '당신들은 나를 해하려 하였으나 하나님은 그것을 선으로 바꾸사 오늘과 같이 만민의 생명을 구원하게 하시려 하셨나니' }
+          ],
+          haftarah: [{ id: 'vy-h1', ref: '열왕기상 2:2-3', he: 'וְחָזַקְתָּ וְהָיִיתָ לְאִישׁ׃ וְשָׁמַרְתָּ אֶת־מִשְׁמֶרֶת יְהוָה אֱלֹהֶיךָ', ko: '너는 힘써 대장부가 되고 네 하나님 여호와의 명을 지켜 그 길로 행하여 그 법률과 계명과 율례와 증거를 모세의 율법에 기록된대로 지키라' }],
+          brit: [
+            { id: 'vy-b1', ref: '히브리서 11:21-22', ko: '믿음으로 야곱은 죽을 때에 요셉의 각 아들에게 축복하고 그 지팡이 머리에 의지하여 경배하였으며 믿음으로 요셉은 임종시에 이스라엘 자손들의 떠날 것을 말하고 또 자기 해골을 위하여 명하였으며' },
+            { id: 'vy-b2', ref: '요한복음 19:36', ko: '이 일이 이룬 것은 그 뼈가 하나도 꺾이우지 아니하리라 한 성경을 응하게 하려 함이라' }
+          ]
+        }
+      },
+      {
+        id: 2, dateLabel: '2027-01-02', koTitle: '쉐모트 (이름들)', enTitle: 'Parashat Shemot', heTitle: 'פָּרָשַׁת שְׁמוֹת', hebrewDate: '23 Tevet 5787', badge: '📖 출애굽기 시작',
+        torahRange: '출애굽기 1:1 - 6:1', haftarahRange: '이사야 27:6 - 28:13', britRange: '사도행전 7:17 - 36',
+        rashiPreview: '이미 창세기에서 열거한 야곱의 아들들의 "이름들(쉐모트)"을 하나님이 출애굽기 첫머리에서 다시 부르시는 이유는 무엇일까요?',
+        rashiFull: '라쉬는 하나님께서 이스라엘을 별들처럼 사랑하시기 때문에, 별들을 이끌어 내실 때도 이름을 하나하나 부르시듯 애굽으로 내려간 자녀들의 이름을 다시 호명하신다고 주석합니다.',
+        hebrewWords: [
+          { word: 'שְׁמוֹת (쉐모트)', meaning: '이름들 — 하나님의 백성이 고유한 인격과 부르심을 가진 존재임을 선언' },
+          { word: 'אֶהְיֶה אֲשֶׁר אֶהְיֶה', meaning: '나는 스스로 있는 자니라 — 고난 중에 함께하겠다고 약속하시는 언약의 이름' }
+        ],
+        verses: {
+          torah: [
+            { id: 'sh-1', ref: '출애굽기 1:1', he: 'וְאֵלֶּה שְׁמוֹת בְּנֵי יִשְׂרָאֵל הַבָּאִים מִצְרָיְמָה', ko: '야곱과 함께 각기 권속을 데리고 애굽에 이른 이스라엘 아들들의 이름은 이러하니' },
+            { id: 'sh-2', ref: '출애굽기 3:14', he: 'וַיֹּאמֶר אֱלֹהִים אֶל־מֹשֶׁה אֶהְיֶה אֲשֶׁר אֶהְיֶה', ko: '하나님이 모세에게 이르시되 나는 스스로 있는 자니라 또 이르시되 너는 이스라엘 자손에게 이같이 이르기를 스스로 있는 자가 나를 너희에게 보내셨다 하라' }
+          ],
+          haftarah: [{ id: 'sh-h1', ref: '이사야 27:6', he: 'הַבָּאִים יַשְׁרֵשׁ יַעֲקֹב יָצִיץ וּפָרַח יִשְׂרָאֵל', ko: '후일에는 야곱의 뿌리가 박히며 이스라엘의 움이 돋고 꽃이 필 것이라 그들이 그 결실로 지면을 채우리로다' }],
+          brit: [{ id: 'sh-b1', ref: '사도행전 7:33-34', ko: '주께서 가라사대 네 발의 신을 벗으라 너 섰는 곳은 거룩한 땅이니라 내 백성이 애굽에서 괴로움 받음을 내가 정녕 보고' }]
+        }
+      },
+      {
+        id: 3, dateLabel: '2027-01-09', koTitle: '바에라 (나타났노라)', enTitle: 'Parashat Vaera', heTitle: 'פָּרָשַׁת וָאֵרָא', hebrewDate: '1 Shevat 5787', badge: '🌙 월삭 샤밧',
+        torahRange: '출애굽기 6:2 - 9:35', haftarahRange: '에스겔 28:25 - 29:21', britRange: '로마서 9:14 - 18',
+        rashiPreview: '하나님께서 모세에게 구원의 네 가지 약속("인도해 내고, 건져내고, 구속하고, 내 백성으로 삼으리라")을 선포하시는 본문입니다.',
+        rashiFull: '이 네 가지 구원의 동사는 훗날 유월절 세데르 만찬에서 마시는 네 잔의 포도주의 기원이 됩니다.',
+        hebrewWords: [
+          { word: 'וָאֵרָא (바에라)', meaning: '내가 나타났노라 — 언약을 실제로 성취하시는 여호와 하나님의 신실하심' }
+        ],
+        verses: {
+          torah: [
+            { id: 'vr-1', ref: '출애굽기 6:6-7', he: 'וְהוֹצֵאתִי אֶתְכֶם מִתַּחַת סִבְלֹת מִצְרָיִם', ko: '내가 애굽 사람의 무거운 짐 밑에서 너희를 빼어 내며 그 고역에서 너희를 건지며 편 팔과 큰 재앙으로 너희를 구속하여 너희로 내 백성을 삼고 나는 너희 하나님이 되리니' }
+          ],
+          haftarah: [{ id: 'vr-h1', ref: '에스겔 28:25', he: 'בְּקַבְּצִי אֶת־בֵּית יִשְׂרָאֵל מִן־הָעַמִּים', ko: '내가 여러 민족 중에 흩어져 있는 이스라엘 족속을 모으고 그들로 인하여 열국의 목전에서 내 거룩함을 나타낼 때에' }],
+          brit: [{ id: 'vr-b1', ref: '로마서 9:15', ko: '내가 긍휼히 여길 자를 긍휼히 여기고 불쌍히 여길 자를 불쌍히 여기리라 하셨으니' }]
+        }
+      }
+    ];
+
+    const QUICK_SCRIPTURES = {
+      shabbat_core: {
+        header: '🕯️ 샤밧 · 안식일 핵심 말씀',
+        verses: [
+          { id: 'sc-1', ref: '창세기 2:1-3', ko: '천지와 만물이 다 이루니라. 하나님의 지으시던 일이 일곱째 날이 이를 때에 마치니 그 지으시던 일이 다하므로 일곱째 날에 안식하시니라. 하나님이 일곱째 날을 복 주사 거룩하게 하셨으니 이는 하나님이 그 창조하시며 만드시던 모든 일을 마치시고 이 날에 안식하셨음이더라.' },
+          { id: 'sc-2', ref: '출애굽기 20:8-11', ko: '안식일을 기억하여 거룩히 지키라. 엿새 동안은 힘써 네 모든 일을 행할 것이나 제 칠일은 너의 하나님 여호와의 안식일인즉 너나 네 아들이나 네 딸이나 네 남종이나 네 여종이나 네 육축이나 네 문안에 유하는 객이라도 아무 일도 하지 말라.' },
+          { id: 'sc-3', ref: '이사야 58:13-14', ko: '만일 안식일에 네 발을 금하여 내 성일에 오락을 행치 아니하고 안식일을 일컬어 즐거운 날이라, 여호와의 성일을 존귀한 날이라 하여 이를 존귀히 여기면 네가 여호와의 안에서 즐거움을 얻을 것이라.' }
+        ]
+      },
+      shabbat_psalms: {
+        header: '🎵 안식일 시편 (Shabbat Psalms)',
+        verses: [
+          { id: 'sp-1', ref: '시편 92:1-2', ko: '지존자여 십현금과 비파와 수금의 정숙한 소리로 여호와께 감사하며 주의 이름을 찬양하고 아침에 주의 인자하심을 나타내며 밤마다 주의 성실하심을 베풂이 좋으니이다.' },
+          { id: 'sp-2', ref: '시편 23:1-3', ko: '여호와는 나의 목자시니 내가 부족함이 없으리로다. 그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다.' },
+          { id: 'sp-3', ref: '시편 121:1-4', ko: '내가 산을 향하여 눈을 들리라 나의 도움이 어디서 올꼬. 나의 도움이 천지를 지으신 여호와에게서로다.' }
+        ]
+      },
+      israel_restoration: {
+        header: '🇮🇱 이스라엘 회복의 말씀',
+        verses: [
+          { id: 'ir-1', ref: '에스겔 37:14', ko: '내가 또 내 신을 너희 속에 두어 너희로 살게 하고 내가 또 너희를 너희 고토에 거하게 하리니 나 여호와가 이 일을 말하고 이룬줄을 너희가 알리라.' },
+          { id: 'ir-2', ref: '로마서 11:25-26', ko: '이방인의 충만한 수가 들어오기까지 이스라엘의 더러는 완악하게 된 것이라 그리하여 온 이스라엘이 구원을 얻으리라.' }
+        ]
+      }
+    };
+
+    const SIDDUR_PRAYERS = [
+      {
+        id: 'modeh_ani', cat: 'wake', trackDaily: true, alarmKey: 'modeh',
+        title: '모데 아니 (기상 직후 첫 감사)', sub: 'Modeh Ani · מוֹדֶה אֲנִי',
+        guide: '아침에 눈을 뜨자마자 침대에서 일어나기 전, 생명을 주신 하나님께 감사하며 바로 고백합니다.',
+        he: 'מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם, שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה, רַבָּה אֱמוּנָתֶךָ',
+        translit: '모데 아니 레파네이카 멜레흐 하이 베카얌, 쉐헤헤자르타 비 니쉬마티 베헤믈라, 라바 에무나테카',
+        meaning: '살아 계시고 영원하신 왕이여, 당신 앞에 감사드리나이다. 주께서 긍휼로 내 영혼을 내 안에 다시 돌려주셨으니 주의 신실하심이 크시나이다.'
+      },
+      {
+        id: 'shacharit_shema', cat: 'morning', trackDaily: true, alarmKey: 'shema',
+        title: '샤하리트 · 아침 쉐마 (Shema)', sub: 'Shacharit · שְׁמַע יִשְׂרָאֵל',
+        guide: '아침 쉐마 마감 시각 전에 오른손으로 눈을 가리고 집중하며 예루살렘을 향해 고백합니다.',
+        he: 'שְׁמַע יִשְׂרָאֵל יְהוָה אֱלֹהֵינוּ יְהוָה אֶחָד׃ בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',
+        translit: '쉐마 이스라엘 아도나이 엘로헤이누 아도나이 에하드. 바루흐 쉠 케보드 말후토 레올람 바에드',
+        meaning: '이스라엘아 들으라! 우리 하나님 여호와는 오직 유일한 여호와이시니라. 그 영광스러운 왕국의 이름이 영원무궁토록 찬송받으실지어다.'
+      },
+      {
+        id: 'mincha_ashrei', cat: 'afternoon', trackDaily: true, alarmKey: 'mincha',
+        title: '민하 · 오후 기도 (아쉬레이 & 아미다)', sub: 'Mincha · אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ',
+        guide: '정오 이후 해 지기 전까지 잠시 일상을 멈추고 예루살렘 방향을 향해 서서 드리는 오후 기도입니다.',
+        he: 'אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ עוֹד יְהַלְלוּךָ סֶּלָה׃ מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם',
+        translit: '아쉬레이 요쉬베이 베이테카 오드 예할렐루카 셀라. (겨울 추가: 마쉬브 하루아흐 우모리드 하게솀)',
+        meaning: '주의 집에 사는 자들은 복이 있나니 그들이 항상 주를 찬송하리이다.'
+      },
+      {
+        id: 'arvit_evening', cat: 'evening', trackDaily: true, alarmKey: 'arvit',
+        title: '아르비트 · 저녁 기도 (마아리브)', sub: 'Arvit / Maariv · הַשְׁכִּיבֵנוּ',
+        guide: '해가 지고 별이 뜬 후 평안한 밤의 보호(하쉬키베누)를 간구하며 드리는 저녁 기도입니다.',
+        he: 'הַשְׁכִּיבֵנוּ יְיָ אֱלֹהֵינוּ לְשָׁלוֹם, וְהַעֲמִידֵנוּ מַלְכֵּנוּ לְחַיִּים',
+        translit: '하쉬키베누 아도나이 엘로헤이누 레샬롬, 베하아미데누 말케누 레하임',
+        meaning: '우리 하나님 여호와여, 우리를 평안 가운데 눕게 하시고, 우리의 왕이여 생명으로 다시 일으켜 세워 주소서.'
+      },
+      {
+        id: 'shabbat_candles', cat: 'shabbat', trackDaily: false, alarmKey: 'candles',
+        title: '샤밧 촛불 점화 축복문', sub: 'Hadlakat Nerot · הַדְלָקַת נֵרוֹת',
+        guide: '금요일 일몰 전 촛불을 켠 뒤 두 손으로 눈을 가리고 축복문을 낭송하며 샤밧의 평안을 맞이합니다.',
+        he: 'בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַדְלִיק נֵר שֶׁל שַׁבָּת',
+        translit: '바루흐 아타 아도나이 엘로헤이누 멜레흐 하올람 아쉐르 키드샤누 베미츠보타브 베치바누 레하들리크 네르 쉘 샤밧',
+        meaning: '우주의 왕이신 우리 하나님 여호와여, 당신의 계명으로 우리를 거룩하게 하시고 샤밧의 촛불을 밝히도록 명하셨나이다.'
+      },
+      {
+        id: 'shabbat_kiddush', cat: 'shabbat', trackDaily: false, alarmKey: '',
+        title: '키두쉬 (포도주) & 하모치 (빵) 축복', sub: 'Kiddush & HaMotzi',
+        guide: '샤밧 저녁 식사 전 포도주 잔을 높이 들고 키두쉬를, 이어서 두 덩이의 할라 빵을 잡고 하모치를 낭송합니다.',
+        he: 'בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם בּוֹרֵא פְּרִי הַגָּפֶן / הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ',
+        translit: '보레 페리 하게펜 (포도나무 열매) / 하모치 레헴 민 하아레츠 (땅에서 빵을 내시는 분)',
+        meaning: '포도나무의 열매를 창조하시고, 땅에서 일용할 양식(빵)을 내시는 우주의 왕 우리 하나님을 찬송합니다.'
+      },
+      {
+        id: 'shabbat_havdalah', cat: 'shabbat', trackDaily: false, alarmKey: 'havdalah',
+        title: '하브달라 (샤밧 마침 축복문)', sub: 'Havdalah · הַבְדָּלָה',
+        guide: '토요일 밤 별 3개가 뜰 때 포도주, 향신료, 땋은 촛불로 거룩한 샤밧과 새로운 한 주를 구별합니다.',
+        he: 'בָּרוּךְ אַתָּה יְיָ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם הַמַּבְדִּיל בֵּין קֹדֶשׁ לְחוֹל',
+        translit: '바루흐 아타 아도나이 엘로헤이누 멜레흐 하올람 하마브딜 베인 코데쉬 레홀',
+        meaning: '거룩한 것과 평범한 것, 빛과 어둠을 구별하시는 우주의 왕 우리 하나님을 찬양합니다. 샤부아 토브!'
+      }
+    ];
+
+    const BIBLE_BOOKS = [
+      { t: '구약', n: '창세기', c: 50 }, { t: '구약', n: '출애굽기', c: 40 }, { t: '구약', n: '레위기', c: 27 },
+      { t: '구약', n: '민수기', c: 36 }, { t: '구약', n: '신명기', c: 34 }, { t: '구약', n: '여호수아', c: 24 },
+      { t: '구약', n: '사사기', c: 21 }, { t: '구약', n: '룻기', c: 4 }, { t: '구약', n: '사무엘상', c: 31 },
+      { t: '구약', n: '사무엘하', c: 24 }, { t: '구약', n: '열왕기상', c: 22 }, { t: '구약', n: '열왕기하', c: 25 },
+      { t: '구약', n: '역대상', c: 29 }, { t: '구약', n: '역대하', c: 36 }, { t: '구약', n: '에스라', c: 10 },
+      { t: '구약', n: '느헤미야', c: 13 }, { t: '구약', n: '에스더', c: 10 }, { t: '구약', n: '욥기', c: 42 },
+      { t: '구약', n: '시편', c: 150 }, { t: '구약', n: '잠언', c: 31 }, { t: '구약', n: '전도서', c: 12 },
+      { t: '구약', n: '아가', c: 8 }, { t: '구약', n: '이사야', c: 66 }, { t: '구약', n: '예레미야', c: 52 },
+      { t: '구약', n: '예레미야애가', c: 5 }, { t: '구약', n: '에스겔', c: 48 }, { t: '구약', n: '다니엘', c: 12 },
+      { t: '구약', n: '호세아', c: 14 }, { t: '구약', n: '요엘', c: 3 }, { t: '구약', n: '아모스', c: 9 },
+      { t: '구약', n: '오바댜', c: 1 }, { t: '구약', n: '요나', c: 4 }, { t: '구약', n: '미가', c: 7 },
+      { t: '구약', n: '나훔', c: 3 }, { t: '구약', n: '하박국', c: 3 }, { t: '구약', n: '스바냐', c: 3 },
+      { t: '구약', n: '학개', c: 2 }, { t: '구약', n: '스가랴', c: 14 }, { t: '구약', n: '말라기', c: 4 },
+      { t: '신약', n: '마태복음', c: 28 }, { t: '신약', n: '마가복음', c: 16 }, { t: '신약', n: '누가복음', c: 24 },
+      { t: '신약', n: '요한복음', c: 21 }, { t: '신약', n: '사도행전', c: 28 }, { t: '신약', n: '로마서', c: 16 },
+      { t: '신약', n: '고린도전서', c: 16 }, { t: '신약', n: '고린도후서', c: 13 }, { t: '신약', n: '갈라디아서', c: 6 },
+      { t: '신약', n: '에베소서', c: 6 }, { t: '신약', n: '빌립보서', c: 4 }, { t: '신약', n: '골로새서', c: 4 },
+      { t: '신약', n: '데살로니가전서', c: 5 }, { t: '신약', n: '데살로니가후서', c: 3 }, { t: '신약', n: '디모데전서', c: 6 },
+      { t: '신약', n: '디모데후서', c: 4 }, { t: '신약', n: '디도서', c: 3 }, { t: '신약', n: '빌레몬서', c: 1 },
+      { t: '신약', n: '히브리서', c: 13 }, { t: '신약', n: '야고보서', c: 5 }, { t: '신약', n: '베드로전서', c: 5 },
+      { t: '신약', n: '베드로후서', c: 3 }, { t: '신약', n: '요한일서', c: 5 }, { t: '신약', n: '요한이서', c: 1 },
+      { t: '신약', n: '요한삼서', c: 1 }, { t: '신약', n: '유다서', c: 1 }, { t: '신약', n: '요한계시록', c: 22 }
+    ];
+
+    const BIBLE_CHAPTERS = {
+      '창세기_1': [
+        [1, '태초에 하나님이 천지를 창조하시니라.'],
+        [2, '땅이 혼돈하고 공허하며 흑암이 깊음 위에 있고 하나님의 신은 수면에 운행하시니라.'],
+        [3, '하나님이 가라사대 빛이 있으라 하시매 빛이 있었고'],
+        [4, '그 빛이 하나님의 보시기에 좋았더라 하나님이 빛과 어두움을 나누사'],
+        [5, '빛을 낮이라 칭하시고 어두움을 밤이라 칭하시니라 저녁이 되며 아침이 되니 이는 첫째 날이니라.'],
+        [14, '하나님이 가라사대 하늘의 궁창에 광명이 있어 주야를 나뉘게 하라 또 그 광명으로 하여 징조와 사시와 일자와 연한이 이루라'],
+        [26, '하나님이 가라사대 우리의 형상을 따라 우리의 모양대로 우리가 사람을 만들고 그로 바다의 고기와 공중의 새와 육축과 온 땅과 땅에 기는 모든 것을 다스리게 하자 하시고'],
+        [27, '하나님이 자기 형상 곧 하나님의 형상대로 사람을 창조하시되 남자와 여자를 창조하시고'],
+        [31, '하나님이 그 지으신 모든 것을 보시니 보시기에 심히 좋았더라 저녁이 되며 아침이 되니 이는 여섯째 날이니라.']
+      ],
+      '창세기_2': [
+        [1, '천지와 만물이 다 이루니라.'],
+        [2, '하나님의 지으시던 일이 일곱째 날이 이를 때에 마치니 그 지으시던 일이 다하므로 일곱째 날에 안식하시니라.'],
+        [3, '하나님이 일곱째 날을 복 주사 거룩하게 하셨으니 이는 하나님이 그 창조하시며 만드시던 모든 일을 마치시고 이 날에 안식하셨음이더라.'],
+        [7, '여호와 하나님이 흙으로 사람을 지으시고 생기를 그 코에 불어 넣으시니 사람이 생령이 된지라.']
+      ],
+      '출애굽기_20': [
+        [8, '안식일을 기억하여 거룩히 지키라.'],
+        [9, '엿새 동안은 힘써 네 모든 일을 행할 것이나'],
+        [10, '제 칠일은 너의 하나님 여호와의 안식일인즉 너나 네 아들이나 네 딸이나 네 남종이나 네 여종이나 네 육축이나 네 문안에 유하는 객이라도 아무 일도 하지 말라.'],
+        [11, '이는 엿새 동안에 나 여호와가 하늘과 땅과 바다와 그 가운데 모든 것을 만들고 제 칠일에 쉬었음이라 그러므로 나 여호와가 안식일을 복되게 하여 그 날을 거룩하게 하였느니라.']
+      ],
+      '시편_23': [
+        [1, '여호와는 나의 목자시니 내가 부족함이 없으리로다.'],
+        [2, '그가 나를 푸른 초장에 누이시며 쉴만한 물 가으로 인도하시는도다.'],
+        [3, '내 영혼을 소생시키시고 자기 이름을 위하여 의의 길로 인도하시는도다.'],
+        [4, '내가 사망의 음침한 골짜기로 다닐찌라도 해를 두려워하지 않을 것은 주께서 나와 함께 하심이라 주의 지팡이와 막대기가 나를 안위하시나이다.'],
+        [6, '나의 평생에 선하심과 인자하심이 정녕 나를 따르리니 내가 여호와의 집에 영원히 거하리로다.']
+      ],
+      '시편_92': [
+        [1, '지존자여 십현금과 비파와 수금의 정숙한 소리로 여호와께 감사하며 주의 이름을 찬양하고'],
+        [2, '아침에 주의 인자하심을 나타내며 밤마다 주의 성실하심을 베풂이 좋으니이다.'],
+        [12, '의인은 종려나무 같이 번성하며 레바논의 백향목 같이 발육하리로다.']
+      ],
+      '이사야_58': [
+        [13, '만일 안식일에 네 발을 금하여 내 성일에 오락을 행치 아니하고 안식일을 일컬어 즐거운 날이라, 여호와의 성일을 존귀한 날이라 하여 이를 존귀히 여기고'],
+        [14, '네가 여호와의 안에서 즐거움을 얻을 것이라 내가 너를 땅의 높은 곳에 올리고 네 조상 야곱의 업으로 기르리라 여호와의 입의 말이니라.']
+      ],
+      '마태복음_5': [
+        [3, '심령이 가난한 자는 복이 있나니 천국이 저희 것임이요'],
+        [4, '애통하는 자는 복이 있나니 저희가 위로를 받을 것임이요'],
+        [5, '온유한 자는 복이 있나니 저희가 땅을 기업으로 받을 것임이요'],
+        [14, '너희는 세상의 빛이라 산 위에 있는 동네가 숨기우지 못할 것이요'],
+        [16, '이같이 너희 빛을 사람 앞에 비취게 하여 저희로 너희 착한 행실을 보고 하늘에 계신 너희 아버지께 영광을 돌리게 하라.']
+      ],
+      '요한복음_1': [
+        [1, '태초에 말씀이 계시니라 이 말씀이 하나님과 함께 계셨으니 이 말씀은 곧 하나님이시니라.'],
+        [3, '만물이 그로 말미암아 지은바 되었으니 지은 것이 하나도 그가 없이는 된 것이 없느니라.'],
+        [4, '그 안에 생명이 있었으니 이 생명은 사람들의 빛이라.'],
+        [14, '말씀이 육신이 되어 우리 가운데 거하시매 우리가 그 영광을 보니 아버지의 독생자의 영광이요 은혜와 진리가 충만하더라.']
+      ],
+      '요한복음_3': [
+        [16, '하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 저를 믿는 자마다 멸망치 않고 영생을 얻게 하려 하심이니라.'],
+        [17, '하나님이 그 아들을 세상에 보내신 것은 세상을 심판하려 하심이 아니요 저로 말미암아 세상이 구원을 받게 하려 하심이라.']
+      ],
+      '요한복음_19': [
+        [36, '이 일이 이룬 것은 그 뼈가 하나도 꺾이우지 아니하리라 한 성경을 응하게 하려 함이라.'],
+        [37, '또 다른 성경에 저희가 그 찌른 자를 보리라 하였느니라.']
+      ],
+      '로마서_8': [
+        [1, '그러므로 이제 그리스도 예수 안에 있는 자에게는 결코 정죄함이 없나니'],
+        [2, '이는 그리스도 예수 안에 있는 생명의 성령의 법이 죄와 사망의 법에서 너를 해방하였음이라.'],
+        [28, '우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라.']
+      ],
+      '히브리서_11': [
+        [1, '믿음은 바라는 것들의 실상이요 보지 못하는 것들의 증거니'],
+        [21, '믿음으로 야곱은 죽을 때에 요셉의 각 아들에게 축복하고 그 지팡이 머리에 의지하여 경배하였으며'],
+        [22, '믿음으로 요셉은 임종시에 이스라엘 자손들의 떠날 것을 말하고 또 자기 해골을 위하여 명하였으며']
+      ]
+    };
+
+    const CALENDAR_MONTHS = [
+      {
+        year: 2026, month: 11, label: '2026년 11월', hebrewLabel: 'Cheshvan – Kislev 5787', daysInMonth: 30, firstDow: 0,
+        hebDayFn: (d) => d <= 10 ? `${d + 20} Che` : `${d - 10} Kis`,
+        hebFullFn: (d) => d <= 10 ? `${d + 20} Cheshvan 5787` : `${d - 10} Kislev 5787`,
+        events: {
+          7: { title: '샤밧 하예이 사라', type: 'shabbat', desc: '사라의 생애 (창세기 23:1–25:18)', weekIdx: 0 },
+          11: { title: '로쉬 호데쉬 키슬레브', type: 'rosh', desc: '유대력 9월 키슬레브 월삭입니다.' },
+          21: { title: '샤밧 바예체', type: 'shabbat', desc: '야곱의 여정 (창세기 28:10–32:3)', weekIdx: 0 }
+        }
+      },
+      {
+        year: 2026, month: 12, label: '2026년 12월', hebrewLabel: 'Kislev – Tevet 5787', daysInMonth: 31, firstDow: 2,
+        hebDayFn: (d) => d <= 10 ? `${d + 20} Kis` : `${d - 10} Tev`,
+        hebFullFn: (d) => d <= 10 ? `${d + 20} Kislev 5787` : `${d - 10} Tevet 5787`,
+        events: {
+          5: { title: '하누카 1일차 · 샤밧 바예쉐브', type: 'feast', desc: '빛의 절기 하누카가 시작됩니다.', weekIdx: 0 },
+          11: { title: '로쉬 호데쉬 테벳 (1 Tevet)', type: 'rosh', desc: '유대력 10월 테벳월의 시작입니다.' },
+          12: { title: '하누카 8일차 · 샤밧 미케츠', type: 'feast', desc: '하누카 마지막 날(Zot Chanukah)입니다.', weekIdx: 0 },
+          19: { title: '샤밧 바이가쉬', type: 'shabbat', desc: '유다와 요셉의 극적인 화해를 묵상합니다.', weekIdx: 0 },
+          20: { title: '테벳 10일 금식일', type: 'rosh', desc: '예루살렘의 평화를 기도하는 날입니다.' },
+          26: { title: '샤밧 바예히 (창세기 완독)', type: 'shabbat', desc: '야곱의 축복과 함께 창세기를 완독합니다. 하자크!', weekIdx: 1 }
+        }
+      },
+      {
+        year: 2027, month: 1, label: '2027년 1월', hebrewLabel: 'Tevet – Shevat 5787', daysInMonth: 31, firstDow: 5,
+        hebDayFn: (d) => d <= 8 ? `${d + 21} Tev` : `${d - 8} She`,
+        hebFullFn: (d) => d <= 8 ? `${d + 21} Tevet 5787` : `${d - 8} Shevat 5787`,
+        events: {
+          2: { title: '샤밧 쉐모트 (출애굽기 시작)', type: 'shabbat', desc: '출애굽기의 첫 토라포션 쉐모트를 읽습니다.', weekIdx: 2 },
+          9: { title: '샤밧 바에라 · 로쉬 호데쉬 슈바트', type: 'rosh', desc: '슈바트월의 시작과 샤밧이 함께합니다.', weekIdx: 3 },
+          23: { title: '샤밧 베샬라흐 · 투 비슈바트', type: 'feast', desc: '나무의 새해 투 비슈바트(15 Shevat)입니다.', weekIdx: 3 }
+        }
+      },
+      {
+        year: 2027, month: 2, label: '2027년 2월', hebrewLabel: 'Shevat – Adar I 5787', daysInMonth: 28, firstDow: 1,
+        hebDayFn: (d) => d <= 7 ? `${d + 23} She` : `${d - 7} Ada`,
+        hebFullFn: (d) => d <= 7 ? `${d + 23} Shevat 5787` : `${d - 7} Adar I 5787`,
+        events: {
+          8: { title: '로쉬 호데쉬 아달 I', type: 'rosh', desc: '기쁨의 달 아달 I 시작입니다.' },
+          13: { title: '샤밧 테루마', type: 'shabbat', desc: '성막 건축을 위한 자원하는 예물을 묵상합니다.', weekIdx: 3 }
+        }
+      },
+      {
+        year: 2027, month: 3, label: '2027년 3월', hebrewLabel: 'Adar I – Adar II 5787', daysInMonth: 31, firstDow: 1,
+        hebDayFn: (d) => d <= 9 ? `${d + 21} Ad1` : `${d - 9} Ad2`,
+        hebFullFn: (d) => d <= 9 ? `${d + 21} Adar I 5787` : `${d - 9} Adar II 5787`,
+        events: {
+          10: { title: '로쉬 호데쉬 아달 II', type: 'rosh', desc: '부림절이 있는 아달 II 월의 시작입니다.' },
+          23: { title: '부림절 (Purim)', type: 'feast', desc: '에스더서를 낭독하며 구원을 기뻐하는 절기입니다.' }
+        }
+      }
+    ];
+
+    const UPCOMING_FEASTS = [
+      { icon: '🌳', name: '투 비슈바트', en: 'Tu BiShvat', date: '2027.01.23', dday: 'D-34', meaning: '나무의 새해 · 약속의 땅 열매 감사' },
+      { icon: '🎭', name: '부림절', en: 'Purim', date: '2027.03.23', dday: 'D-93', meaning: '에스더의 믿음과 민족 구원의 기쁨' },
+      { icon: '🍷', name: '유월절', en: 'Pesach', date: '2027.04.22', dday: 'D-123', meaning: '출애굽 해방과 어린양의 구원 기념' },
+      { icon: '🌾', name: '오순절', en: 'Shavuot', date: '2027.06.11', dday: 'D-173', meaning: '시내산 토라 수여와 첫 열매 감사' }
+    ];
+
+    const DEFAULT_NOTES = [
+      { id: 1, parasha: '바예히 (살았더라)', title: '악을 선으로 바꾸시는 하나님', content: '창세기 50:20 — 요셉의 고백처럼, 우리 삶의 어려운 시간들도 주님의 선하신 섭리 안에 있음을 기억하며 이번 샤밧에 평안을 구합니다.', date: '2026.12.20' }
+    ];
+
+    // =========================================================================
+    // 2. 안전한 저장소 유틸 및 전역 상태
+    // =========================================================================
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function loadSavedImage(embedded, key) {
+      if (embedded && embedded.startsWith('data:image/')) return embedded;
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw && raw.startsWith('data:image/')) return raw;
+      } catch (e) {}
+      return null;
+    }
+
+    const state = {
+      activeTab: 'home',
+      darkMode: false,
+      customMenorahUrl: loadSavedImage(EMBEDDED_MENORAH_DATA_URL, 'run_menorah_img_v4'),
+      customLogoUrl: loadSavedImage(EMBEDDED_LOGO_DATA_URL, 'run_logo_img_v4'),
+      logoSize: IS_EXPORTED_BUILD ? EMBEDDED_LOGO_SIZE : safeLoad('run_logo_size_v4', EMBEDDED_LOGO_SIZE),
+      menorahSize: IS_EXPORTED_BUILD ? EMBEDDED_MENORAH_SIZE : safeLoad('run_menorah_size_v4', EMBEDDED_MENORAH_SIZE),
+      autoTrimLogo: true,
+      showInlineSizeBar: false,
+      cityId: 'gunpo',
+      weekIndex: 1,
+      showHolidayBanner: false,
+      plan: safeLoad('run_plan_v6', 'free'), // 'free' | 'adfree' | 'pro'
+      proBillingCycle: 'yearly',
+      tzedakahAmount: safeLoad('run_tzedakah_v6', 0),
+      alarms: safeLoad('run_alarms_v6', {
+        candleEnabled: true,
+        candleLeadMin: 30,
+        havdalah: true,
+        shema: true,
+        tefilah: false,
+        mincha: true,
+        arvit: false,
+        shabbatQuietMode: true
+      }),
+      torahMode: 'torah',
+      showHebrew: true,
+      selectedBookIdx: 0,
+      selectedChapter: 1,
+      fontSizePx: 16,
+      lineHeight: 1.9,
+      focusMode: false,
+      selectedVerse: null,
+      chapterBookmarks: safeLoad('run_bm_v6', ['창세기_1', '시편_23']),
+      highlightedVerses: safeLoad('run_hl_v6', ['창세기_1_1', 'vy-3']),
+      pickerTestament: '구약',
+      pickerSearch: '',
+      pickerBookIdx: null,
+      siddurSubTab: 'prayers',
+      siddurCat: 'all',
+      expandedPrayerId: 'modeh_ani',
+      completedPrayers: safeLoad('run_done_prayers_v6', ['modeh_ani']),
+      compassHeading: 250,
+      calMonthIdx: 1,
+      calSelectedDay: 20,
+      isIsraelSchedule: true,
+      notes: safeLoad('run_notes_v6', DEFAULT_NOTES)
+    };
+
+    const getCity = () => CITIES[state.cityId] || CITIES.gunpo;
+    const getWeek = () => TORAH_WEEKS[state.weekIndex] || TORAH_WEEKS[1];
+    const getCalMonth = () => CALENDAR_MONTHS[state.calMonthIdx] || CALENDAR_MONTHS[1];
+    const isAdFree = () => state.plan === 'adfree' || state.plan === 'pro';
+    const isPro = () => state.plan === 'pro';
+
+    // =========================================================================
+    // 3. 공통 유틸리티 (토스트, 푸시 배너, 복사, .ics, 시계)
+    // =========================================================================
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function showPushBanner(text) {
+      const el = document.getElementById('push-banner');
+      const txt = document.getElementById('push-banner-text');
+      if (!el || !txt) return;
+      txt.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(window.__pushTimer);
+      window.__pushTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
+
+    function hidePushBanner() {
+      const el = document.getElementById('push-banner');
+      if (el) el.classList.add('hidden');
+    }
+
+    function copyText(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || '복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+    }
+
+    function downloadIcs() {
+      const c = getCity(), w = getWeek();
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RUN Shabbat App//KR',
+        'BEGIN:VEVENT', 'DTSTART:20261225T080200Z', 'DTEND:20261226T090300Z',
+        `SUMMARY:RUN 샤밧 (${c.name}) - ${w.koTitle}`,
+        `DESCRIPTION:촛불 점화: ${c.candleTime} / 하브달라: ${c.havdalahTime} / 본문: ${w.torahRange}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `RUN_shabbat_${w.dateLabel}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('샤밧 일정(.ics)이 다운로드되었습니다.');
+    }
+
+    function shareShabbatTimes() {
+      const c = getCity(), w = getWeek();
+      copyText(
+        `[RUN 샤밧 샬롬 🕯️]\n도시: ${c.name}\n촛불 점화: ${c.candleTime} (${c.offsetLabel})\n하브달라: ${c.havdalahTime}\n금주 토라포션: ${w.koTitle} (${w.torahRange})`,
+        '이번 주 샤밧 시간이 클립보드에 복사되었습니다!'
+      );
+    }
+
+    function getNextZman() {
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const list = getCity().zmanim;
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].min > nowMin) {
+          const diff = list[i].min - nowMin;
+          const h = Math.floor(diff / 60), m = diff % 60;
+          return { item: list[i], remainText: h > 0 ? `${h}시간 ${m}분 남음` : `${m}분 남음`, index: i };
+        }
+      }
+      return { item: list[0], remainText: '내일 새벽 예정', index: 0 };
+    }
+
+    function formatLiveClocks() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const localStr = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      let jeruStr = '오후 05:40:11';
+      try {
+        jeruStr = new Intl.DateTimeFormat('ko-KR', {
+          timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        }).format(now);
+      } catch (e) {}
+
+      const diffMs = new Date(getCity().shabbatStartIso).getTime() - now.getTime();
+      let cdStr = '샤밧 샬롬! 현재 거룩한 안식일입니다';
+      if (diffMs > 0) {
+        const d = Math.floor(diffMs / 86400000);
+        const h = Math.floor((diffMs / 3600000) % 24);
+        const m = Math.floor((diffMs / 60000) % 60);
+        cdStr = `샤밧 시작(촛불 점화)까지 ${d}일 ${h}시간 ${m}분 남았습니다`;
+      }
+
+      const lEl = document.getElementById('live-local-clock');
+      const jEl = document.getElementById('live-jerusalem-clock');
+      const cEl = document.getElementById('live-countdown');
+      if (lEl) lEl.textContent = `현재 시각: ${localStr}`;
+      if (jEl) jEl.textContent = jeruStr;
+      if (cEl) cEl.textContent = cdStr;
+    }
+
+    // =========================================================================
+    // 4. 공식 RUN 로고 & 예수아 7촛대 메노라 SVG
+    // =========================================================================
+
+    function renderRunLogoSvg(size) {
+      const isHeader = size === 'header';
+      const hPx = isHeader ? state.logoSize : Math.min(96, Math.round(state.logoSize * 1.45));
+      if (state.customLogoUrl) {
+        return `<img src="${state.customLogoUrl}" alt="RUN RUTH UNITED NAOMI" style="height:${hPx}px; max-width:${isHeader ? '215px' : '240px'}; width:auto; object-fit:contain; display:block;" />`;
+      }
+      return `
+        <svg viewBox="0 0 212 68" style="height:${hPx}px; max-width:${isHeader ? '215px' : '240px'}; width:auto; display:block;" class="text-royalBlue dark:text-sky-400" fill="none" role="img" aria-label="RUN RUTH UNITED NAOMI">
+          <!-- R (상단 원형 볼이 꽉 찬 로열 블루) -->
+          <path d="M6 10 H36 C47 10 54 15.8 54 25.5 C54 32.8 49.8 38.2 43.2 40.2 L55.5 52 H40.5 L30.2 41 H20.5 V52 H6 V10 Z" fill="currentColor" />
+          <!-- R 상단 내부 정중앙 흰색 다윗의 별 -->
+          <g transform="translate(29.5, 25.2)" stroke="#FFFFFF" stroke-width="1.65" stroke-linejoin="round">
+            <polygon points="0,-7.2 6.2,3.6 -6.2,3.6" fill="none" />
+            <polygon points="0,7.2 6.2,-3.6 -6.2,-3.6" fill="none" />
+          </g>
+          <!-- U -->
+          <path d="M64 10 H78.5 V34.2 C78.5 39.8 81.8 43 87.2 43 C92.6 43 96 39.8 96 34.2 V10 H110.5 V34.8 C110.5 46.8 101.6 53.2 87.2 53.2 C72.8 53.2 64 46.8 64 34.8 V10 Z" fill="currentColor" />
+          <!-- N -->
+          <path d="M122 10 H135.5 L156.5 34.8 V10 H170 V52 H156.8 L135.5 26.8 V52 H122 V10 Z" fill="currentColor" />
+          <!-- N 우측 곡선 밀 이삭 -->
+          <g fill="currentColor">
+            <path d="M175 51.5 C186 43 195 28 201 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M181 44 C177.5 39 178 33.5 182 31 C184.5 35 184.2 40 181 44 Z" />
+            <path d="M183.5 43 C189.5 42 194.5 38.5 196.2 34.2 C191 34.8 186.2 38.2 183.5 43 Z" />
+            <path d="M186.5 35 C183.2 30 184 24.5 188 21.8 C190.5 25.8 190 31 186.5 35 Z" />
+            <path d="M189 34 C195 33 200 29.2 201.8 24.8 C196.5 25.5 191.8 29 189 34 Z" />
+            <path d="M191.5 26 C188.8 21.2 189.8 15.8 193.5 13 C195.8 17 195 22 191.5 26 Z" />
+            <path d="M194 25 C199.8 23.8 204.5 19.8 206 15.5 C200.8 16.4 196.5 20 194 25 Z" />
+            <path d="M197.5 16.5 C196.2 11.2 198.8 6.5 203.2 3.8 C203.2 8.8 201 13.5 197.5 16.5 Z" />
+            <path d="M201 7 L203.8 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </g>
+          <!-- RUTH UNITED NAOMI -->
+          <text x="106" y="65.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-weight="800" font-size="11.2" letter-spacing="3.1">RUTH UNITED NAOMI</text>
+        </svg>
+      `;
+    }
+
+    function renderRunBrandFooter() {
+      return `
+        <section class="rounded-3xl p-5 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm flex flex-col items-center text-center">
+          <div ${!IS_EXPORTED_BUILD ? 'onclick="triggerLogoUpload()" title="클릭하여 공식 RUN 로고 PNG 변경"' : ''} class="${!IS_EXPORTED_BUILD ? 'cursor-pointer tap-scale' : ''}">
+            ${renderRunLogoSvg('emblem')}
+          </div>
+          ${!state.customLogoUrl ? `
+            <div class="w-56 h-[1.5px] bg-royalBlue/80 dark:bg-sky-400/70 mt-3 mb-2"></div>
+            <div class="text-xs font-bold text-royalBlue dark:text-slate-100 tracking-wide">이스라엘 회복을 위한 전문 NGO</div>
+            <div class="w-56 h-[1.5px] bg-royalBlue/80 dark:bg-sky-400/70 mt-2"></div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderMenorahBlock() {
+      const flameX = [44, 76, 108, 140, 172, 204, 236];
+      const candlesSvg = flameX.map((x, i) => {
+        const isCenter = i === 3;
+        const topY = isCenter ? 19 : 24;
+        const flameCy = isCenter ? 10 : 15;
+        const delay = (i * 0.22).toFixed(2);
+        return `
+          <g>
+            <circle cx="${x}" cy="${flameCy}" r="${isCenter ? 16 : 13}" fill="url(#yFlameGlow)" />
+            <g class="candle-flame" style="transform-origin:${x}px ${topY}px; animation-delay:${delay}s;">
+              <path d="M${x} ${flameCy - (isCenter ? 8.5 : 7)} C${x + 4.4} ${flameCy}, ${x + 3.8} ${topY}, ${x} ${topY} C${x - 3.8} ${topY}, ${x - 4.4} ${flameCy}, ${x} ${flameCy - (isCenter ? 8.5 : 7)} Z" fill="url(#yFlameGrad)" />
+              <ellipse cx="${x}" cy="${topY - 3.4}" rx="1.6" ry="3.2" fill="#FFFFFF" />
+            </g>
+            <rect x="${x - 2.7}" y="${topY}" width="5.4" height="${37 - topY}" rx="1.5" fill="url(#yWaxGrad)" stroke="#D97706" stroke-width="0.3" />
+            <path d="M${x - 6.8} 37 Q${x - 5.8} 44 ${x} 45.5 Q${x + 5.8} 44 ${x + 6.8} 37 Z" fill="url(#yGold3D)" stroke="#78350F" stroke-width="0.6" />
+            <ellipse cx="${x}" cy="37" rx="6.8" ry="1.8" fill="url(#yGoldRim)" stroke="#92400E" stroke-width="0.45" />
+            <rect x="${x - 2}" y="45" width="4" height="4" rx="1" fill="url(#yGold3D)" />
+          </g>
+        `;
+      }).join('');
+
+      const sparkles = [
+        { left: '14%', top: '34%', size: '4px', delay: '0s' },
+        { left: '32%', top: '16%', size: '3.5px', delay: '0.5s' },
+        { left: '50%', top: '6%',  size: '4.5px', delay: '1.0s' },
+        { left: '68%', top: '16%', size: '3.5px', delay: '1.5s' },
+        { left: '86%', top: '34%', size: '4px', delay: '0.8s' }
+      ];
+
+      const glowFilter = 'filter: drop-shadow(0 0 8px rgba(251,191,36,0.52)) drop-shadow(0 -4px 12px rgba(254,240,138,0.62));';
+      const mH = state.menorahSize || 144;
+      const mMaxW = Math.round(mH * 1.85);
+
+      const graphic = state.customMenorahUrl
+        ? `<img src="${state.customMenorahUrl}" alt="예수아 7촛대 메노라" style="height:${mH}px; width:auto; max-width:${mMaxW}px; object-fit:contain; display:block; position:relative; z-index:10; ${glowFilter}" />`
+        : `
+          <svg viewBox="0 0 280 156" style="height:${mH}px; width:auto; max-width:${mMaxW}px; display:block; position:relative; z-index:10; ${glowFilter}" fill="none" role="img" aria-label="예수아 7촛대 메노라">
+            <defs>
+              <linearGradient id="yGold3D" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FEF08A" />
+                <stop offset="38%" stop-color="#F59E0B" />
+                <stop offset="72%" stop-color="#B45309" />
+                <stop offset="100%" stop-color="#FDE047" />
+              </linearGradient>
+              <linearGradient id="yGoldBevel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF9C3" />
+                <stop offset="42%" stop-color="#FACC15" />
+                <stop offset="82%" stop-color="#CA8A04" />
+                <stop offset="100%" stop-color="#92400E" />
+              </linearGradient>
+              <linearGradient id="yGoldRim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#B45309" />
+                <stop offset="50%" stop-color="#FEF08A" />
+                <stop offset="100%" stop-color="#B45309" />
+              </linearGradient>
+              <linearGradient id="yWaxGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FEF3C7" />
+                <stop offset="50%" stop-color="#FFFBEB" />
+                <stop offset="100%" stop-color="#FDE68A" />
+              </linearGradient>
+              <linearGradient id="yFlameGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="45%" stop-color="#FDE047" />
+                <stop offset="100%" stop-color="#F97316" />
+              </linearGradient>
+              <radialGradient id="yFlameGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.92" />
+                <stop offset="48%" stop-color="#F59E0B" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            ${candlesSvg}
+            <path d="M62 96 C62 112, 114 110, 137 118" stroke="url(#yGold3D)" stroke-width="5.2" stroke-linecap="round" />
+            <path d="M108 94 C108 108, 126 110, 138 118" stroke="url(#yGold3D)" stroke-width="4.6" stroke-linecap="round" />
+            <path d="M172 96 C172 109, 152 110, 142 118" stroke="url(#yGold3D)" stroke-width="4.6" stroke-linecap="round" />
+            <path d="M236 78 C236 110, 174 110, 143 118" stroke="url(#yGold3D)" stroke-width="5.2" stroke-linecap="round" />
+            <path d="M44 47 C42 60, 49 75, 62 85 C73 75, 78 60, 76 47 M62 85 C55 93, 46 98, 38 100" stroke="url(#yGoldBevel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M102 49 C106 46, 110 47, 110 53 L108 94" stroke="url(#yGoldBevel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M140 47 C139 70, 147 94, 165 96 C186 97, 203 76, 204 47 M172 47 C172 66, 168 81, 162 93" stroke="url(#yGoldBevel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M230 48 C237 46, 241 53, 239 65 C238 71, 235 76, 233 79" stroke="url(#yGoldBevel)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="134.5" y="114" width="11" height="16" rx="3" fill="url(#yGold3D)" stroke="#78350F" stroke-width="0.7" />
+            <ellipse cx="140" cy="119" rx="9" ry="3.4" fill="url(#yGoldRim)" stroke="#78350F" stroke-width="0.6" />
+            <path d="M124 130 C128 126, 152 126, 156 130 L165 142 L115 142 Z" fill="url(#yGold3D)" stroke="#78350F" stroke-width="0.7" />
+            <rect x="108" y="142" width="64" height="5.5" rx="2.75" fill="url(#yGoldRim)" stroke="#78350F" stroke-width="0.7" />
+            <rect x="100" y="147.5" width="80" height="6.5" rx="3.25" fill="url(#yGold3D)" stroke="#78350F" stroke-width="0.7" />
+          </svg>
+        `;
+
+      return `
+        <div class="flex justify-center pt-1.5 relative z-10">
+          <div ${!IS_EXPORTED_BUILD ? 'onclick="triggerMenorahUpload()" title="클릭하여 메노라 PNG 변경"' : ''}
+               style="position:relative; display:inline-flex; justify-content:center; align-items:center; max-width:100%;"
+               class="${!IS_EXPORTED_BUILD ? 'cursor-pointer' : ''}">
+            <div class="menorah-halo pointer-events-none"
+                 style="position:absolute; z-index:0; left:50%; top:8%; transform:translateX(-50%); width:88%; height:48%; border-radius:9999px; background:radial-gradient(ellipse at 50% 45%, rgba(255,243,176,0.72) 0%, rgba(251,191,36,0.28) 46%, rgba(251,191,36,0) 74%);"></div>
+            <div class="pointer-events-none" style="position:absolute; z-index:20; width:74%; left:13%; top:4%; height:28%;">
+              ${sparkles.map(s => `<span class="menorah-star" style="position:absolute; left:${s.left}; top:${s.top}; width:${s.size}; height:${s.size}; border-radius:9999px; background:#FEF08A; box-shadow:0 0 6px 1px rgba(251,191,36,0.9); animation-delay:${s.delay};"></span>`).join('')}
+            </div>
+            ${graphic}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. 5개 메인 탭 렌더링
+    // =========================================================================
+
+    function renderHome() {
+      const city = getCity(), week = getWeek(), nextZ = getNextZman();
+      return `
+        <div class="px-4 pt-3.5 pb-6 space-y-3.5 animate-fade-in">
+          ${state.showHolidayBanner ? `
+            <div class="rounded-2xl p-3.5 bg-gradient-to-r from-indigo-900 via-royalBlue to-blue-900 border border-amberGold/50 text-white shadow-md flex items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amberGold">🕎 Hanukkah Special</div>
+                <div class="text-sm font-bold">하누카 사메아흐! (Chag Sameach)</div>
+                <div class="text-[11px] text-blue-100/85">빛의 절기 · 오늘 저녁 메노라 촛불을 밝힙니다.</div>
+              </div>
+              <button type="button" onclick="toggleHolidayBanner()" class="tap-scale shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/15">닫기</button>
+            </div>
+          ` : ''}
+
+          <!-- 샤밧 히어로 카드 -->
+          <section class="relative overflow-hidden rounded-3xl p-4 bg-white dark:bg-midnightCard border border-[#F5D78E]/90 dark:border-amberGold/40 shadow-sm space-y-3">
+            ${!IS_EXPORTED_BUILD ? `
+              <div class="editor-only-btn absolute top-3 right-3 z-20 flex items-center gap-1">
+                <button type="button" onclick="triggerMenorahUpload()" title="메노라 PNG 변경" class="tap-scale inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold bg-stoneCream/95 dark:bg-midnightBg/95 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-midnightBorder">
+                  <span>🖼️</span><span>변경</span>
+                </button>
+                <button type="button" onclick="toggleInlineSizeBar()" title="로고 & 메노라 크기 조절" class="tap-scale inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold border ${state.showInlineSizeBar ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-stoneCream/95 dark:bg-midnightBg/95 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-midnightBorder'}">
+                  <span>⤢</span><span>크기</span>
+                </button>
+                <button type="button" onclick="exportStandaloneHtml()" title="완성본 HTML 내보내기" class="tap-scale inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] bg-stoneCream/95 dark:bg-midnightBg/95 text-royalBlue dark:text-amberGold border border-slate-200 dark:border-midnightBorder">
+                  <span>📦</span>
+                </button>
+              </div>
+            ` : ''}
+
+            ${renderMenorahBlock()}
+
+            ${!IS_EXPORTED_BUILD && state.showInlineSizeBar ? `
+              <div class="editor-only-btn rounded-2xl p-3 bg-stoneCream/95 dark:bg-midnightBg/95 border border-royalBlue/20 dark:border-amberGold/35 space-y-2.5 animate-fade-in">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-royalBlue dark:text-amberGold">⤢ 실시간 크기 조절</span>
+                  <button type="button" onclick="toggleInlineSizeBar()" class="text-[10px] font-bold text-slate-400 hover:text-slate-600">닫기 ✕</button>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-semibold text-slate-600 dark:text-slate-300">RUN 로고 크기</span>
+                    <span id="inline-logo-size-val" class="font-bold text-royalBlue dark:text-amberGold tabular-nums">${state.logoSize}px</span>
+                  </div>
+                  <input type="range" min="26" max="76" value="${state.logoSize}" oninput="setLogoSize(Number(this.value))" class="w-full cursor-pointer" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="font-semibold text-slate-600 dark:text-slate-300">예수아 메노라 크기</span>
+                    <span id="inline-menorah-size-val" class="font-bold text-candleGold dark:text-amberGold tabular-nums">${state.menorahSize}px</span>
+                  </div>
+                  <input type="range" min="120" max="260" value="${state.menorahSize}" oninput="setMenorahSize(Number(this.value))" class="w-full cursor-pointer" />
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-col items-center text-center space-y-1.5 pt-0.5">
+              <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFFDF2] dark:bg-amberGold/15 border border-[#F5D78E] dark:border-amberGold/40 text-[11px] font-bold text-amber-900 dark:text-amberGold">
+                <span class="w-2 h-2 rounded-full bg-candleGold shrink-0"></span>
+                <span id="live-countdown">샤밧 시작(촛불 점화)까지 계산 중...</span>
+              </div>
+              <div id="live-local-clock" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">현재 시각: --.--.-- --:--:--</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-2xl p-3.5 bg-[#FFFDF5] dark:bg-amberGold/10 border border-[#F5D78E] dark:border-amberGold/35 space-y-1">
+                <div class="flex items-center justify-between text-[10px] font-bold text-amber-900 dark:text-amberGold">
+                  <span>🕯️ 샤밧 시작</span><span class="opacity-80">촛불 점화</span>
+                </div>
+                <div class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">${city.candleTime}</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">12월 25일 (금) · ${city.offsetLabel}</div>
+              </div>
+              <div class="rounded-2xl p-3.5 bg-[#F8F7FF] dark:bg-violet-500/10 border border-[#D6D1F8] dark:border-violet-400/35 space-y-1">
+                <div class="flex items-center justify-between text-[10px] font-bold text-indigo-900 dark:text-violet-300">
+                  <span>✨ 샤밧 종료</span><span class="opacity-80">하브달라</span>
+                </div>
+                <div class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">${city.havdalahTime}</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">12월 26일 (토) · 밤하늘 첫 별</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-50 dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder">
+              <span class="text-[11px] font-semibold text-royalBlue dark:text-sky-300">IL 예루살렘 현재 시각</span>
+              <span id="live-jerusalem-clock" class="text-xs font-bold text-amber-800 dark:text-amberGold tabular-nums">--:--:--</span>
+            </div>
+
+            <!-- 빠른 액션 바 -->
+            <div class="grid grid-cols-3 gap-2 pt-0.5">
+              <button type="button" onclick="toggleCandleEnabled(false)" class="tap-scale py-2 px-2 rounded-xl text-[10px] font-bold border ${state.alarms.candleEnabled ? 'bg-royalBlue/10 dark:bg-amberGold/15 border-royalBlue/25 dark:border-amberGold/40 text-royalBlue dark:text-amberGold' : 'bg-slate-50 dark:bg-midnightBg border-slate-200 dark:border-midnightBorder text-slate-500'}">
+                🔔 알람 ${state.alarms.candleEnabled ? 'ON' : 'OFF'}
+              </button>
+              <button type="button" onclick="downloadIcs()" class="tap-scale py-2 px-2 rounded-xl text-[10px] font-bold bg-slate-50 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-slate-700 dark:text-slate-200">
+                📅 캘린더 (.ics)
+              </button>
+              <button type="button" onclick="shareShabbatTimes()" class="tap-scale py-2 px-2 rounded-xl text-[10px] font-bold bg-slate-50 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-slate-700 dark:text-slate-200">
+                📤 시간 공유
+              </button>
+            </div>
+          </section>
+
+          <!-- 오늘의 다음 즈마님 미니 카드 -->
+          <button type="button" onclick="openSiddurZmanim()" class="tap-scale w-full text-left rounded-3xl p-3.5 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amberGold/15 border border-[#F5D78E] dark:border-amberGold/30 flex items-center justify-center text-lg shrink-0">🙏</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-royalBlue dark:text-sky-300">오늘의 다음 즈마님</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold">${nextZ.remainText}</span>
+                </div>
+                <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5 truncate">${nextZ.item.name} · <span class="text-candleGold dark:text-amberGold">${nextZ.item.time}</span></div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-slate-400">시두르 ›</span>
+          </button>
+
+          <!-- 주간 토라포션 카드 -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold tracking-wider uppercase text-candleGold dark:text-amberGold">WEEKLY TORAH PORTION</div>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">${week.koTitle}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  ${week.enTitle} · <bdi dir="rtl" class="font-hebrew text-sm text-royalBlue dark:text-amberGold">${week.heTitle}</bdi> · ${week.hebrewDate}
+                </p>
+              </div>
+              ${week.badge ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">${week.badge}</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="shiftWeek(-1)" class="tap-scale py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">◀ 이전 주</button>
+              <button type="button" onclick="setWeek(1)" class="tap-scale py-2 rounded-xl text-xs font-bold border ${state.weekIndex === 1 ? 'bg-amber-100/80 dark:bg-amberGold/20 border-[#F5D78E] dark:border-amberGold/60 text-amber-900 dark:text-amberGold' : 'bg-slate-100 dark:bg-midnightBg border-slate-200 dark:border-midnightBorder'}">이번 주</button>
+              <button type="button" onclick="shiftWeek(1)" class="tap-scale py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">다음 주 ▶</button>
+            </div>
+
+            <div class="relative">
+              <select onchange="setWeek(Number(this.value))" class="w-full appearance-none rounded-xl px-3 py-2.5 pr-8 text-xs font-semibold bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-slate-800 dark:text-amber-100 focus:outline-none cursor-pointer">
+                ${TORAH_WEEKS.map((w, idx) => `<option value="${idx}" ${idx === state.weekIndex ? 'selected' : ''} class="bg-white dark:bg-midnightCard">${w.dateLabel} · ${w.koTitle} (${w.torahRange}) ${idx === 1 ? '★[이번 주]' : ''}</option>`).join('')}
+              </select>
+              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400">▾</span>
+            </div>
+
+            <!-- 3단 성경 본문 범위 -->
+            <div class="space-y-2 pt-1">
+              <button type="button" onclick="jumpToReading('torah')" class="tap-scale w-full text-left p-3 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">토라 (모세오경)</div>
+                  <div class="text-xs font-bold text-slate-900 dark:text-white mt-0.5 truncate">${week.torahRange}</div>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold text-royalBlue dark:text-sky-400">읽기 ›</span>
+              </button>
+              <button type="button" onclick="jumpToReading('haftarah')" class="tap-scale w-full text-left p-3 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">하프타라 (선지서)</div>
+                  <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-0.5 truncate">${week.haftarahRange}</div>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold text-royalBlue dark:text-sky-400">읽기 ›</span>
+              </button>
+              <button type="button" onclick="jumpToReading('brit')" class="tap-scale w-full text-left p-3 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400">브리트 하다샤 (신약 참고)</div>
+                  <div class="text-xs font-bold text-amber-800 dark:text-amber-300 mt-0.5 truncate">${week.britRange}</div>
+                </div>
+                <span class="shrink-0 text-[11px] font-bold text-royalBlue dark:text-sky-400">읽기 ›</span>
+              </button>
+            </div>
+          </section>
+
+          ${renderRunBrandFooter()}
+        </div>
+      `;
+    }
+
+    function getActiveTorahData() {
+      const w = getWeek();
+      if (state.torahMode === 'torah') return { header: `✨ ${w.koTitle} · ${w.torahRange}`, verses: w.verses.torah, allowHebrew: true };
+      if (state.torahMode === 'haftarah') return { header: `🎺 하프타라 · ${w.haftarahRange}`, verses: w.verses.haftarah, allowHebrew: true };
+      if (state.torahMode === 'brit') return { header: `✝️ 신약 참고 · ${w.britRange}`, verses: w.verses.brit, allowHebrew: false };
+      const q = QUICK_SCRIPTURES[state.torahMode] || QUICK_SCRIPTURES.shabbat_core;
+      return { header: q.header, verses: q.verses, allowHebrew: false };
+    }
+
+    function renderTorah() {
+      const week = getWeek(), data = getActiveTorahData();
+      const chips = [
+        { id: 'torah', label: '✨ 이번 주 토라' }, { id: 'haftarah', label: '🎺 하프타라' },
+        { id: 'brit', label: '✝️ 신약 참고' }, { id: 'shabbat_core', label: '🕯️ 샤밧 핵심' },
+        { id: 'shabbat_psalms', label: '🎵 안식일 시편' }, { id: 'israel_restoration', label: '🇮🇱 이스라엘 회복' }
+      ];
+      return `
+        <div class="px-4 pt-3.5 pb-6 space-y-3.5 animate-fade-in">
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-[15px] font-bold text-royalBlue dark:text-sky-300">📜 주간 토라포션 & 샤밧 핵심</h2>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="shiftWeek(-1)" class="tap-scale px-2 py-1 rounded-lg text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">◀</button>
+                <button type="button" onclick="shiftWeek(1)" class="tap-scale px-2 py-1 rounded-lg text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">▶</button>
+              </div>
+            </div>
+            <div class="px-3 py-2 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/70 dark:border-midnightBorder flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${week.koTitle} <bdi dir="rtl" class="font-hebrew font-normal text-royalBlue dark:text-amberGold ml-1">${week.heTitle}</bdi></div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${week.torahRange}</div>
+              </div>
+              <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amberGold/15 text-amber-900 dark:text-amberGold">${week.hebrewDate}</span>
+            </div>
+            <div class="flex items-center flex-wrap gap-1.5">
+              <button type="button" onclick="changeFontSizePx(-1)" class="tap-scale px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">가-</button>
+              <button type="button" onclick="changeFontSizePx(1)" class="tap-scale px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">가+</button>
+              <button type="button" onclick="copyCurrentTorah()" class="tap-scale px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder text-amber-800 dark:text-amberGold">📋 복사</button>
+              <button type="button" onclick="toggleHebrew()" class="tap-scale ml-auto px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border ${state.showHebrew ? 'bg-royalBlue/10 dark:bg-amberGold/15 border-royalBlue/25 dark:border-amberGold/40 text-royalBlue dark:text-amberGold' : 'bg-slate-50 dark:bg-midnightBg border-slate-200 dark:border-midnightBorder text-slate-400'}">히브리어 ${state.showHebrew ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${chips.map(c => `<button type="button" onclick="setTorahMode('${c.id}')" class="tap-scale px-3 py-1.5 rounded-full text-xs font-bold border transition-all ${state.torahMode === c.id ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent shadow-sm' : 'bg-stoneCream dark:bg-midnightBg text-slate-700 dark:text-slate-300 border-slate-200 dark:border-midnightBorder'}">${c.label}</button>`).join('')}
+            </div>
+          </section>
+
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-midnightBorder">
+              <h3 class="text-xs font-bold text-amber-800 dark:text-amberGold truncate">${data.header}</h3>
+              <span class="shrink-0 text-[10px] text-slate-400">개역한글</span>
+            </div>
+            <div class="space-y-3">
+              ${data.verses.map(v => {
+                const isHL = state.highlightedVerses.includes(v.id);
+                const safeKo = v.ko.replace(/'/g, "\\'"), safeRef = v.ref.replace(/'/g, "\\'"), safeTitle = week.koTitle.replace(/'/g, "\\'");
+                return `
+                  <div onclick="toggleHighlight('${v.id}')" class="cursor-pointer rounded-2xl p-3.5 transition-all border ${isHL ? 'bg-amber-50 dark:bg-amberGold/15 border-candleGold/60' : 'bg-stoneCream/70 dark:bg-midnightBg border-slate-200/80 dark:border-midnightBorder'}">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold text-amber-800 dark:text-amberGold">${v.ref}</span>
+                      ${isHL ? `<button type="button" onclick="event.stopPropagation(); openNoteEditorModal('${safeTitle}', '${safeRef} — ${safeKo}')" class="tap-scale text-[10px] font-bold px-2.5 py-1 rounded-full bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">묵상 노트에 복사</button>` : `<span class="text-[10px] text-slate-400">터치하여 하이라이트</span>`}
+                    </div>
+                    ${data.allowHebrew && state.showHebrew && v.he ? `<p dir="rtl" class="font-hebrew leading-relaxed text-slate-800 dark:text-amber-100/95 mb-2" style="font-size:${state.fontSizePx + 4}px">${v.he}</p>` : ''}
+                    <p class="leading-relaxed text-slate-800 dark:text-slate-200" style="font-size:${state.fontSizePx}px">${v.ko}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="rounded-3xl p-4 bg-gradient-to-br from-amber-50/90 to-white dark:from-[#232234] dark:to-midnightCard border border-[#F5D78E] dark:border-amberGold/40 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-amber-900 dark:text-amberGold">✨ 라쉬(Rashi) & 히브리어 원어 심화 해설</h3>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${isPro() ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' : 'bg-amber-200/70 text-amber-900 dark:bg-amberGold/20 dark:text-amberGold'}">${isPro() ? '👑 PRO 활성' : '🔒 PRO'}</span>
+            </div>
+            <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">${week.rashiPreview}</p>
+            ${isPro() ? `
+              <div class="p-3 rounded-2xl bg-white/85 dark:bg-midnightBg/85 border border-slate-200/80 dark:border-midnightBorder space-y-2.5">
+                <p class="text-xs leading-relaxed text-slate-800 dark:text-slate-200">${week.rashiFull}</p>
+                <div class="pt-2 border-t border-slate-200/70 dark:border-midnightBorder space-y-1.5">
+                  <div class="text-[11px] font-bold text-royalBlue dark:text-sky-300">🔤 핵심 히브리어 원어 분석</div>
+                  ${week.hebrewWords.map(hw => `<div class="text-xs text-slate-700 dark:text-slate-300"><span class="font-bold text-amber-800 dark:text-amberGold">${hw.word}</span>: ${hw.meaning}</div>`).join('')}
+                </div>
+              </div>
+            ` : `
+              <button type="button" onclick="openPaywallModal('pro')" class="tap-scale w-full py-2.5 rounded-2xl bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold shadow-sm">
+                👑 RUN PRO 구독으로 전체 해설 보기
+              </button>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    function getBibleChapterVerses() {
+      const book = BIBLE_BOOKS[state.selectedBookIdx] || BIBLE_BOOKS[0];
+      const key = `${book.n}_${state.selectedChapter}`;
+      if (BIBLE_CHAPTERS[key]) return { book, key, verses: BIBLE_CHAPTERS[key] };
+      return {
+        book, key,
+        verses: [
+          [1, `[${book.t}] ${book.n} ${state.selectedChapter}장 본문 영역입니다. 실제 안드로이드 앱에서는 개역한글 66권 전체가 로컬 Room DB에 내장되어 오프라인으로 즉시 표시됩니다.`],
+          [2, `현재 미리보기에서는 창세기 1·2장, 출애굽기 20장, 시편 23·92편, 이사야 58장, 마태복음 5장, 요한복음 1·3·19장, 로마서 8장, 히브리서 11장에 상세 본문이 수록되어 있습니다.`]
+        ]
+      };
+    }
+
+    function renderBible() {
+      const { book, key, verses } = getBibleChapterVerses();
+      return `
+        <div class="px-5 pt-6 pb-10 min-h-full bg-stoneCream dark:bg-midnightBg animate-fade-in">
+          <div class="mb-6 pb-4 border-b border-slate-200/80 dark:border-midnightBorder/80">
+            <div class="text-[11px] font-bold tracking-wider uppercase text-royalBlue/75 dark:text-amberGold/80">${book.t} 성경 · 개역한글</div>
+            <h1 class="text-2xl font-serif font-bold text-slate-900 dark:text-white mt-1">${book.n} ${state.selectedChapter}장</h1>
+          </div>
+          <article class="space-y-3.5 text-slate-800 dark:text-slate-200/95" style="font-size:${state.fontSizePx}px; line-height:${state.lineHeight};">
+            ${verses.map(([num, text]) => {
+              const vId = `${key}_${num}`;
+              const isHL = state.highlightedVerses.includes(vId);
+              const isSel = state.selectedVerse && state.selectedVerse.id === vId;
+              const safeText = text.replace(/'/g, "\\'");
+              return `
+                <p onclick="selectBibleVerse('${vId}', '${book.n} ${state.selectedChapter}:${num}', '${safeText}')"
+                   class="cursor-pointer rounded-xl px-2 py-1 -mx-2 transition-colors ${
+                     isSel ? 'bg-sky-500/15 dark:bg-sky-400/20 ring-1 ring-sky-400/40'
+                       : isHL ? 'bg-amber-200/50 dark:bg-amberGold/20'
+                       : 'hover:bg-slate-200/40 dark:hover:bg-white/5'
+                   }">
+                  <sup class="font-sans font-bold text-[11px] text-royalBlue dark:text-amberGold mr-1.5 select-none">${num}</sup><span>${text}</span>
+                </p>
+              `;
+            }).join('')}
+          </article>
+          <div class="mt-10 pt-5 border-t border-slate-200/80 dark:border-midnightBorder grid grid-cols-3 items-center gap-2">
+            <button type="button" onclick="shiftChapter(-1)" class="tap-scale py-3 rounded-2xl text-xs font-bold bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder">◀ 이전 장</button>
+            <button type="button" onclick="openBiblePickerModal()" class="tap-scale py-3 rounded-2xl text-xs font-bold text-royalBlue dark:text-amberGold text-center truncate">${book.n} ${state.selectedChapter}장</button>
+            <button type="button" onclick="shiftChapter(1)" class="tap-scale py-3 rounded-2xl text-xs font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">다음 장 ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSiddur() {
+      const city = getCity();
+      const dailyTotal = SIDDUR_PRAYERS.filter(p => p.trackDaily).length;
+      const dailyDone = SIDDUR_PRAYERS.filter(p => p.trackDaily && state.completedPrayers.includes(p.id)).length;
+      const pct = Math.round((dailyDone / dailyTotal) * 100);
+      let body = '';
+
+      if (state.siddurSubTab === 'prayers') {
+        const cats = [
+          { id: 'all', label: '전체' }, { id: 'wake', label: '기상' }, { id: 'morning', label: '아침' },
+          { id: 'afternoon', label: '오후' }, { id: 'evening', label: '저녁' }, { id: 'shabbat', label: '샤밧 축복문' }
+        ];
+        const list = state.siddurCat === 'all' ? SIDDUR_PRAYERS : SIDDUR_PRAYERS.filter(p => p.cat === state.siddurCat);
+        body = `
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+              <span>✨ 스마트 시두르 · 겨울 비의 기도 자동 반영</span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 dark:text-slate-200">오늘의 기도 진행률</span>
+              <span class="font-bold text-royalBlue dark:text-amberGold">${dailyDone} / ${dailyTotal} 완료 (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-midnightBg overflow-hidden">
+              <div class="h-full bg-royalBlue dark:bg-amberGold transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </section>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${cats.map(c => `<button type="button" onclick="state.siddurCat='${c.id}'; render();" class="tap-scale shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${state.siddurCat === c.id ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-white dark:bg-midnightCard text-slate-600 dark:text-slate-300 border-slate-200 dark:border-midnightBorder'}">${c.label}</button>`).join('')}
+          </div>
+
+          <div class="space-y-2.5">
+            ${list.map(p => {
+              const exp = state.expandedPrayerId === p.id;
+              const done = state.completedPrayers.includes(p.id);
+              return `
+                <div class="rounded-3xl bg-white dark:bg-midnightCard border ${done ? 'border-emerald-400/50' : 'border-slate-200/80 dark:border-midnightBorder'} shadow-sm overflow-hidden">
+                  <button type="button" onclick="state.expandedPrayerId=(state.expandedPrayerId==='${p.id}'?null:'${p.id}'); render();" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        ${done ? '<span class="text-xs text-emerald-500">✅</span>' : ''}
+                        <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${p.title}</span>
+                      </div>
+                      <div class="text-[10px] text-slate-400 mt-0.5 truncate">${p.sub}</div>
+                    </div>
+                    <span class="text-xs text-slate-400 shrink-0">${exp ? '▴' : '▾'}</span>
+                  </button>
+                  ${exp ? `
+                    <div class="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100 dark:border-midnightBorder animate-fade-in">
+                      <div class="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amberGold/10 border border-[#F5D78E] dark:border-amberGold/25 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
+                        💡 <b>기도 자세 & 방법:</b> ${p.guide}
+                      </div>
+                      <p dir="rtl" class="font-hebrew text-lg leading-relaxed text-royalBlue dark:text-amberGold">${p.he}</p>
+                      <p class="text-xs font-semibold text-slate-700 dark:text-sky-300 leading-relaxed">${p.translit}</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-stoneCream dark:bg-midnightBg p-3 rounded-2xl">${p.meaning}</p>
+                      <button type="button" onclick="togglePrayerDone('${p.id}')" class="tap-scale w-full py-2 rounded-xl text-xs font-bold border ${done ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300' : 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent'}">
+                        ${done ? '✅ 오늘 기도 완료됨' : '✓ 기도 완료 체크'}
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (state.siddurSubTab === 'zmanim') {
+        const nextZ = getNextZman();
+        body = `
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold text-royalBlue dark:text-sky-300">⏰ 오늘의 8대 즈마님 (${city.name})</h3>
+                <p class="text-[10px] text-slate-400 mt-0.5">태양 고도각 기준 · 다음 기도 시간 강조</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold">${nextZ.remainText}</span>
+            </div>
+            <div class="space-y-2 pt-1">
+              ${city.zmanim.map((z, idx) => {
+                const isNext = idx === nextZ.index;
+                return `
+                  <div class="p-3 rounded-2xl border flex items-center justify-between gap-2.5 ${isNext ? 'bg-amber-50/90 dark:bg-amberGold/15 border-[#F5D78E] dark:border-amberGold/60' : 'bg-stoneCream/70 dark:bg-midnightBg border-slate-200/80 dark:border-midnightBorder'}">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">${z.name}</span>
+                        <span class="font-hebrew text-xs text-royalBlue dark:text-amberGold">${z.he}</span>
+                        ${isNext ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amberGold text-slate-950">다음</span>' : ''}
+                      </div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${z.desc}</div>
+                    </div>
+                    <span class="shrink-0 text-sm font-bold tabular-nums ${isNext ? 'text-amber-800 dark:text-amberGold' : 'text-slate-800 dark:text-slate-200'}">${z.time}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      } else {
+        const target = city.mizrahDeg;
+        const diff = Math.abs(((state.compassHeading - target + 540) % 360) - 180);
+        const aligned = diff <= 8;
+        const needleRot = target - state.compassHeading;
+        body = `
+          <section class="rounded-3xl p-5 bg-white dark:bg-midnightCard border ${aligned ? 'border-candleGold shadow-lg' : 'border-slate-200/80 dark:border-midnightBorder'} shadow-sm space-y-4 text-center">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-candleGold">MIZRAH COMPASS</div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">예루살렘 성전산 방향 나침반</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${city.name} 기준 · 방위각 <b>${target}° (${city.mizrahDirLabel})</b> · ${city.mizrahDistKm}</p>
+            </div>
+            <div class="relative mx-auto w-52 h-52 flex items-center justify-center">
+              <svg viewBox="0 0 220 220" class="w-full h-full">
+                <circle cx="110" cy="110" r="98" fill="none" stroke="currentColor" class="${aligned ? 'text-candleGold' : 'text-slate-300 dark:text-slate-700'}" stroke-width="${aligned ? '4' : '2'}" />
+                <circle cx="110" cy="110" r="82" fill="none" stroke="currentColor" class="text-slate-200 dark:text-slate-700/70" stroke-width="1" stroke-dasharray="4 4" />
+                <g transform="rotate(${-state.compassHeading} 110 110)">
+                  <text x="110" y="28" text-anchor="middle" class="fill-rose-500 font-bold text-[12px]">N</text>
+                  <text x="195" y="114" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">E</text>
+                  <text x="110" y="200" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">S</text>
+                  <text x="25" y="114" text-anchor="middle" class="fill-slate-400 font-bold text-[11px]">W</text>
+                </g>
+                <g transform="rotate(${needleRot} 110 110)" style="transition: transform 0.15s ease-out;">
+                  <polygon points="110,32 100,110 120,110" fill="${aligned ? '#C99A3B' : '#123B8D'}" />
+                  <polygon points="110,188 102,110 118,110" fill="#64748B" opacity="0.45" />
+                  <circle cx="110" cy="110" r="9" fill="#0F172A" stroke="#EAB308" stroke-width="3" />
+                </g>
+              </svg>
+            </div>
+            <div class="py-2 px-3 rounded-2xl text-xs font-bold ${aligned ? 'bg-amber-100 dark:bg-amberGold/20 text-amber-900 dark:text-amberGold border border-[#F5D78E]' : 'bg-slate-100 dark:bg-midnightBg text-slate-500 dark:text-slate-400'}">
+              ${aligned ? '✨ 예루살렘 성전산 방향과 일치합니다!' : `현재 방향 ${state.compassHeading}° (예루살렘 ${target}°)`}
+            </div>
+            <div class="space-y-1.5 text-left">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>📱 스마트폰 회전 시뮬레이션</span>
+                <button type="button" onclick="state.compassHeading=${target}; render();" class="text-royalBlue dark:text-amberGold font-bold">자동 맞추기</button>
+              </div>
+              <input type="range" min="0" max="359" value="${state.compassHeading}" oninput="state.compassHeading=Number(this.value); render();" class="w-full cursor-pointer" />
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <div class="px-4 pt-3.5 pb-6 space-y-3.5 animate-fade-in">
+          <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-200/70 dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder">
+            <button type="button" onclick="state.siddurSubTab='prayers'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'prayers' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">🙏 스마트 기도서</button>
+            <button type="button" onclick="state.siddurSubTab='zmanim'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'zmanim' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">⏰ 즈마님 시간표</button>
+            <button type="button" onclick="state.siddurSubTab='compass'; render();" class="py-2 rounded-xl text-[11px] font-bold ${state.siddurSubTab === 'compass' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'}">🧭 예루살렘 나침반</button>
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const m = getCalMonth(), city = getCity();
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      const cells = [];
+      for (let i = 0; i < m.firstDow; i++) cells.push(null);
+      for (let d = 1; d <= m.daysInMonth; d++) {
+        cells.push({ d, dow: (m.firstDow + d - 1) % 7, heb: m.hebDayFn(d), ev: m.events[d] || null });
+      }
+      const selDay = Math.min(state.calSelectedDay, m.daysInMonth);
+      const selDow = weekdays[(m.firstDow + selDay - 1) % 7];
+      const selEv = m.events[selDay];
+      const selWeek = TORAH_WEEKS[selEv && selEv.weekIdx !== undefined ? selEv.weekIdx : state.weekIndex];
+      const monthSchedule = Object.entries(m.events).map(([day, info]) => ({ day: Number(day), ...info })).sort((a, b) => a.day - b.day);
+
+      return `
+        <div class="px-4 pt-3.5 pb-6 space-y-3.5 animate-fade-in">
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="shiftCalMonth(-1)" class="tap-scale px-2 py-1 rounded-xl text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">◀</button>
+                <div>
+                  <h2 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">${m.label}</h2>
+                  <p class="text-[10px] font-semibold text-candleGold dark:text-amberGold">${m.hebrewLabel}</p>
+                </div>
+                <button type="button" onclick="shiftCalMonth(1)" class="tap-scale px-2 py-1 rounded-xl text-xs bg-slate-100 dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">▶</button>
+              </div>
+              <button type="button" onclick="toggleIsraelSchedule()" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold border ${state.isIsraelSchedule ? 'bg-royalBlue/10 dark:bg-amberGold/15 border-royalBlue/30 dark:border-amberGold/40 text-royalBlue dark:text-amberGold' : 'bg-slate-100 dark:bg-midnightBg border-slate-200 dark:border-midnightBorder text-slate-500'}">
+                ${state.isIsraelSchedule ? '🇮🇱 이스라엘(1일)' : '🌍 해외(2일)'}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400">
+              ${weekdays.map((w, i) => `<div class="${i === 6 ? 'text-royalBlue dark:text-amberGold' : ''}">${w}</div>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-7 gap-1">
+              ${cells.map(c => {
+                if (!c) return '<div></div>';
+                const isSelected = c.d === selDay;
+                const isShabbat = c.dow === 6;
+                return `
+                  <button type="button" onclick="state.calSelectedDay=${c.d}; render();" class="tap-scale flex flex-col items-center justify-between py-1.5 px-0.5 rounded-xl border ${
+                    isSelected ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent shadow-sm'
+                      : isShabbat ? 'bg-amber-50/80 dark:bg-amberGold/10 border-[#F5D78E]/80 dark:border-amberGold/25'
+                      : 'bg-stoneCream/60 dark:bg-midnightBg border-transparent'
+                  }">
+                    <span class="text-xs font-bold leading-none">${c.d}</span>
+                    <span class="text-[8px] mt-1 opacity-75 leading-none">${c.heb}</span>
+                    <div class="flex items-center gap-0.5 mt-1 h-1.5">
+                      ${isShabbat ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white dark:bg-slate-950' : 'bg-candleGold'}"></span>` : ''}
+                      ${c.ev && c.ev.type === 'feast' ? '<span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>' : ''}
+                      ${c.ev && c.ev.type === 'rosh' ? '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>' : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-2.5">
+            <div class="text-sm font-bold">${m.year}년 ${m.month}월 ${selDay}일 (${selDow}) · <span class="text-candleGold dark:text-amberGold text-xs">${m.hebFullFn(selDay)}</span></div>
+            <div class="p-3 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder text-xs space-y-1">
+              ${selEv ? `<div class="font-bold text-royalBlue dark:text-sky-300">${selEv.title}</div><p class="text-[11px] text-slate-600 dark:text-slate-300">${selEv.desc}</p>` : `<span class="text-slate-500">평일 · 해당 주간 샤밧을 준비해 보세요.</span>`}
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 pt-1">🕯️ 점화 ${city.candleTime} · ✨ 하브달라 ${city.havdalahTime} (${city.name})</div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div class="text-[11px] font-semibold text-candleGold dark:text-amberGold truncate">${selWeek.koTitle} (${selWeek.torahRange})</div>
+              <button type="button" onclick="state.weekIndex=${selWeek.id}; state.torahMode='torah'; switchTab('torah');" class="tap-scale shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">토라 읽기 ›</button>
+            </div>
+          </section>
+
+          <section class="rounded-3xl p-4 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder shadow-sm space-y-2">
+            <h3 class="text-xs font-bold text-royalBlue dark:text-sky-300">📌 ${m.month}월의 샤밧 & 절기 정리</h3>
+            ${monthSchedule.map(item => `
+              <button type="button" onclick="state.calSelectedDay=${item.day}; render();" class="tap-scale w-full text-left p-2.5 rounded-2xl bg-stoneCream/70 dark:bg-midnightBg border border-slate-200/70 dark:border-midnightBorder flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold truncate">${m.month}/${item.day} · ${item.title}</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${item.desc}</div>
+                </div>
+                <span class="shrink-0 w-2 h-2 rounded-full ${item.type === 'shabbat' ? 'bg-candleGold' : item.type === 'feast' ? 'bg-sky-500' : 'bg-rose-400'}"></span>
+              </button>
+            `).join('')}
+          </section>
+
+          <section class="grid grid-cols-2 gap-2.5">
+            ${UPCOMING_FEASTS.map(f => `
+              <div class="rounded-2xl p-3 bg-white dark:bg-midnightCard border border-slate-200/80 dark:border-midnightBorder space-y-1">
+                <div class="flex items-center justify-between"><span>${f.icon}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amberGold/15 text-amber-900 dark:text-amberGold">${f.dday}</span></div>
+                <div class="text-xs font-bold">${f.name}</div>
+                <div class="text-[10px] text-royalBlue dark:text-sky-300 font-semibold">${f.date}</div>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">${f.meaning}</p>
+              </div>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 모달 (멤버십/페이월, 설정/알람 센터, 묵상 노트, 성경 선택기)
+    // =========================================================================
+
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      root.innerHTML = html;
+      root.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function openPaywallModal() {
+      const isYr = state.proBillingCycle === 'yearly';
+      openModal(`
+        <div class="w-full max-w-[390px] max-h-[86%] overflow-y-auto no-scrollbar bg-white dark:bg-midnightCard rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 dark:border-midnightBorder shadow-2xl space-y-3.5 animate-fade-in">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-candleGold">RUN PREMIUM · RUTH UNITED NAOMI</div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">이스라엘식 하이브리드 멤버십</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs flex items-center justify-center">✕</button>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-amber-50 to-white dark:from-[#262438] dark:to-midnightBg border-2 border-candleGold space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">👑 RUN PRO 구독</div>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amberGold text-slate-950">7일 무료 체험</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="state.proBillingCycle='monthly'; openPaywallModal();" class="py-1.5 rounded-xl text-[11px] font-bold border ${!isYr ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-white dark:bg-midnightCard border-slate-200 dark:border-midnightBorder'}">월 ₩3,900</button>
+              <button type="button" onclick="state.proBillingCycle='yearly'; openPaywallModal();" class="py-1.5 rounded-xl text-[11px] font-bold border ${isYr ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-white dark:bg-midnightCard border-slate-200 dark:border-midnightBorder'}">연 ₩29,000 <span class="text-[9px]">(38%↓)</span></button>
+            </div>
+            <ul class="text-[11px] text-slate-600 dark:text-slate-300 space-y-1">
+              <li>✓ 하단 AdMob 배너 영구 제거</li>
+              <li>✓ 주간 토라포션 라쉬(Rashi) & 히브리어 원어 해설</li>
+              <li>✓ 묵상 노트 클라우드 백업 & 다중 도시 위젯</li>
+            </ul>
+            <button type="button" onclick="activatePlan('pro')" class="tap-scale w-full py-2.5 rounded-xl bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold">
+              ${isPro() ? '✅ 현재 RUN PRO 구독 중' : '7일 무료 체험 시작하기'}
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">🚫 광고 영구 제거 (일회성)</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">배너 광고만 깔끔하게 영구 삭제</div>
+            </div>
+            <button type="button" onclick="activatePlan('adfree')" class="tap-scale shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 dark:bg-slate-700 text-white">
+              ${state.plan === 'adfree' ? '적용됨' : '₩5,900'}
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-3.5 bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">💛 체다카 (Tzedakah · RUN NGO 후원)</div>
+              ${state.tzedakahAmount ? `<span class="text-[10px] font-bold text-emerald-600">누적 ₩${state.tzedakahAmount.toLocaleString()}</span>` : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${[3000, 10000, 30000].map(amt => `<button type="button" onclick="donateTzedakah(${amt})" class="tap-scale py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white">₩${amt.toLocaleString()}</button>`).join('')}
+            </div>
+          </div>
+
+          ${state.plan !== 'free' ? `<button type="button" onclick="activatePlan('free')" class="w-full py-2 rounded-xl text-[11px] font-semibold text-rose-500 border border-rose-400/30">무료 플랜으로 초기화 (테스트)</button>` : ''}
+        </div>
+      `);
+    }
+
+    function openSettingsModal() {
+      const a = state.alarms;
+      const candleOn = a.candleEnabled !== false;
+      openModal(`
+        <div class="w-[92%] max-w-[360px] max-h-[82%] flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder shadow-2xl animate-fade-in">
+          <div class="shrink-0 px-4 py-3.5 border-b border-slate-100 dark:border-midnightBorder flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">⚙️ 설정 & 이스라엘식 알람 센터</h3>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs font-bold flex items-center justify-center">✕</button>
+          </div>
+          <div class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3">
+            <div class="p-3.5 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold">화면 테마</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${state.darkMode ? '미드나잇 네이비 (다크)' : '예루살렘 스톤 (라이트)'}</div>
+              </div>
+              <button type="button" onclick="toggleDarkMode(); openSettingsModal();" class="tap-scale px-3 py-1.5 rounded-full text-xs font-bold bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950">${state.darkMode ? '☀️ 라이트' : '🌙 다크'}</button>
+            </div>
+
+            ${!IS_EXPORTED_BUILD ? `
+              <div class="editor-only-btn p-3.5 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder space-y-2.5">
+                <div class="text-xs font-bold text-royalBlue dark:text-amberGold">🖼️ 로고 & 메노라 크기 조절</div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span>RUN 로고 크기</span>
+                    <span id="settings-logo-size-val" class="font-bold text-royalBlue dark:text-amberGold tabular-nums">${state.logoSize}px</span>
+                  </div>
+                  <input type="range" min="26" max="76" value="${state.logoSize}" oninput="setLogoSize(Number(this.value))" class="w-full cursor-pointer" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span>예수아 메노라 크기</span>
+                    <span id="settings-menorah-size-val" class="font-bold text-candleGold dark:text-amberGold tabular-nums">${state.menorahSize}px</span>
+                  </div>
+                  <input type="range" min="120" max="260" value="${state.menorahSize}" oninput="setMenorahSize(Number(this.value))" class="w-full cursor-pointer" />
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="p-3.5 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder space-y-3">
+              <div class="text-xs font-bold text-royalBlue dark:text-amberGold">🕯️ 샤밧 알람 설정</div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold">촛불 점화 사전 알림</span>
+                <button type="button" onclick="toggleCandleEnabled(true)" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold ${candleOn ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${candleOn ? 'ON' : 'OFF'}</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 ${candleOn ? '' : 'opacity-45 pointer-events-none'}">
+                ${[15, 30, 60].map(m => `<button type="button" onclick="setCandleLead(${m})" class="tap-scale py-1.5 rounded-xl text-[11px] font-bold border ${a.candleLeadMin === m ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-white dark:bg-midnightCard border-slate-200 dark:border-midnightBorder'}">${m}분 전</button>`).join('')}
+              </div>
+              <div class="pt-2 border-t border-slate-200/70 dark:border-midnightBorder flex items-center justify-between">
+                <span class="text-xs font-semibold">✨ 하브달라 (샤밧 종료) 알림</span>
+                <button type="button" onclick="toggleAlarmKey('havdalah', '하브달라 알림'); openSettingsModal();" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold ${a.havdalah ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${a.havdalah ? 'ON' : 'OFF'}</button>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder space-y-2.5">
+              <div class="text-xs font-bold text-royalBlue dark:text-sky-300">⏰ 즈마님 기도 마감 알림</div>
+              ${[
+                { k: 'shema', l: '🌅 아침 쉐마 마감 15분 전' },
+                { k: 'tefilah', l: '🙏 아침 기도(샤하리트) 마감 전' },
+                { k: 'mincha', l: '🌇 오후 민하 일몰 30분 전' }
+              ].map(r => `
+                <div class="flex items-center justify-between">
+                  <span class="text-xs">${r.l}</span>
+                  <button type="button" onclick="toggleAlarmKey('${r.k}', '${r.l}'); openSettingsModal();" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold ${a[r.k] ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${a[r.k] ? 'ON' : 'OFF'}</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FFFDF5] dark:bg-amberGold/10 border border-[#F5D78E] dark:border-amberGold/35 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-amber-900 dark:text-amberGold">🕯️ 샤밧·절기 방해금지 모드</div>
+                <div class="text-[11px] text-slate-600 dark:text-slate-300">안식일에는 결제·일반 알림 자동 차단</div>
+              </div>
+              <button type="button" onclick="toggleAlarmKey('shabbatQuietMode', '방해금지 모드'); openSettingsModal();" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold ${a.shabbatQuietMode ? 'bg-amberGold text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}">${a.shabbatQuietMode ? 'ON' : 'OFF'}</button>
+            </div>
+
+            <button type="button" onclick="testAlarmPush()" class="tap-scale w-full py-3 rounded-2xl bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold">
+              🔔 알람 미리보기 테스트
+            </button>
+
+            ${!IS_EXPORTED_BUILD ? `
+              <button type="button" onclick="exportStandaloneHtml()" class="editor-only-btn tap-scale w-full py-2.5 rounded-2xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold">
+                📦 완성본 내보내기 (RUN_Shabbat_App.html)
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `);
+    }
+
+    function openNotesModal() {
+      openModal(`
+        <div class="w-full max-w-[390px] max-h-[84%] bg-white dark:bg-midnightCard rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 dark:border-midnightBorder shadow-2xl flex flex-col gap-3 animate-fade-in">
+          <div class="flex items-center justify-between shrink-0">
+            <h3 class="text-base font-bold">📝 나의 묵상 노트 (${state.notes.length})</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="${isPro() ? "showToast('☁️ 클라우드에 백업되었습니다!');" : "openPaywallModal();"}" class="tap-scale px-2.5 py-1 rounded-full text-[10px] font-bold ${isPro() ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100 text-amber-900 dark:bg-amberGold/20 dark:text-amberGold'}">☁️ 백업 ${isPro() ? '' : '🔒'}</button>
+              <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs flex items-center justify-center">✕</button>
+            </div>
+          </div>
+          <button type="button" onclick="openNoteEditorModal('${getWeek().koTitle}', '')" class="tap-scale shrink-0 w-full py-2.5 rounded-2xl bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold">+ 새 묵상 노트 작성하기</button>
+          <div class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 pb-2">
+            ${state.notes.length === 0 ? '<div class="p-8 text-center text-xs text-slate-400">저장된 묵상 노트가 없습니다.</div>' : state.notes.map(n => `
+              <article class="rounded-2xl p-3.5 bg-stoneCream dark:bg-midnightBg border border-slate-200/80 dark:border-midnightBorder space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amberGold/15 text-amber-900 dark:text-amberGold">${n.parasha}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] text-slate-400">${n.date}</span>
+                    <button type="button" onclick="deleteNote(${n.id})" class="text-xs text-slate-400 hover:text-rose-500">🗑️</button>
+                  </div>
+                </div>
+                <div class="text-xs font-bold">${n.title}</div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${n.content}</p>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function openNoteEditorModal(parasha, prefill) {
+      openModal(`
+        <div class="w-full max-w-sm bg-white dark:bg-midnightCard rounded-t-3xl sm:rounded-3xl p-5 border border-slate-200 dark:border-midnightBorder shadow-2xl space-y-3 animate-fade-in">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold">📝 새 묵상 노트</h3>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs flex items-center justify-center">✕</button>
+          </div>
+          <input id="note-parasha" type="text" value="${parasha}" class="w-full rounded-xl px-3 py-2 text-xs font-semibold bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder" />
+          <input id="note-title" type="text" placeholder="묵상 제목" class="w-full rounded-xl px-3 py-2 text-xs font-bold bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder" />
+          <textarea id="note-content" rows="4" placeholder="오늘 마음에 남는 말씀을 기록하세요" class="w-full rounded-xl px-3 py-2 text-xs bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder">${prefill || ''}</textarea>
+          <button type="button" onclick="saveNewNote()" class="tap-scale w-full py-2.5 rounded-xl bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 text-xs font-bold">저장하기</button>
+        </div>
+      `);
+    }
+
+    function openBiblePickerModal() {
+      toggleReaderPopover(false);
+      state.pickerTestament = BIBLE_BOOKS[state.selectedBookIdx].t;
+      state.pickerSearch = '';
+      state.pickerBookIdx = null;
+      renderBiblePickerModal();
+    }
+
+    function renderBiblePickerModal() {
+      const q = state.pickerSearch.trim();
+      const filtered = BIBLE_BOOKS.map((b, idx) => ({ ...b, idx })).filter(b => (q ? b.n.includes(q) : b.t === state.pickerTestament));
+      const picked = state.pickerBookIdx !== null ? BIBLE_BOOKS[state.pickerBookIdx] : null;
+      openModal(`
+        <div class="w-full max-w-[390px] max-h-[82%] bg-white dark:bg-midnightCard rounded-t-3xl sm:rounded-3xl p-4 border border-slate-200 dark:border-midnightBorder shadow-2xl flex flex-col gap-3 animate-fade-in">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              ${picked ? `<button type="button" onclick="state.pickerBookIdx=null; renderBiblePickerModal();" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-midnightBg text-xs">◀</button>` : ''}
+              <h3 class="text-sm font-bold">${picked ? `${picked.n} (${picked.c}장)` : '📖 성경 권 · 장 선택'}</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-midnightBg text-slate-500 text-xs flex items-center justify-center">✕</button>
+          </div>
+          ${!picked ? `
+            <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-midnightBg shrink-0">
+              <button type="button" onclick="state.pickerTestament='구약'; renderBiblePickerModal();" class="py-1.5 rounded-xl text-xs font-bold ${state.pickerTestament === '구약' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'text-slate-500'}">구약 39권</button>
+              <button type="button" onclick="state.pickerTestament='신약'; renderBiblePickerModal();" class="py-1.5 rounded-xl text-xs font-bold ${state.pickerTestament === '신약' ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'text-slate-500'}">신약 27권</button>
+            </div>
+            <input type="text" value="${state.pickerSearch}" oninput="state.pickerSearch=this.value; renderBiblePickerModal();" placeholder="성경 책 이름 검색 (예: 창세기, 시편)" class="w-full rounded-xl px-3 py-2 text-xs bg-stoneCream dark:bg-midnightBg border border-slate-200 dark:border-midnightBorder focus:outline-none shrink-0" />
+            <div class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-3 gap-1.5 pb-2">
+              ${filtered.map(b => `<button type="button" onclick="state.pickerBookIdx=${b.idx}; renderBiblePickerModal();" class="tap-scale py-2.5 px-2 rounded-xl text-xs font-semibold border truncate ${b.idx === state.selectedBookIdx ? 'bg-royalBlue/10 dark:bg-amberGold/20 border-royalBlue dark:border-amberGold text-royalBlue dark:text-amberGold font-bold' : 'bg-stoneCream dark:bg-midnightBg border-slate-200/80 dark:border-midnightBorder'}">${b.n}</button>`).join('')}
+            </div>
+          ` : `
+            <div class="flex-1 overflow-y-auto no-scrollbar grid grid-cols-5 gap-1.5 pb-2">
+              ${Array.from({ length: picked.c }, (_, i) => i + 1).map(ch => `<button type="button" onclick="selectBibleBookChapter(${state.pickerBookIdx}, ${ch})" class="tap-scale py-2.5 rounded-xl text-xs font-bold border ${state.pickerBookIdx === state.selectedBookIdx && ch === state.selectedChapter ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-stoneCream dark:bg-midnightBg border-slate-200/80 dark:border-midnightBorder'}">${ch}</button>`).join('')}
+            </div>
+          `}
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 7. 이벤트 핸들러 및 이미지 업로드 / 완성본 내보내기
+    // =========================================================================
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      state.selectedVerse = null;
+      if (tab !== 'bible' && state.focusMode) state.focusMode = false;
+      toggleReaderPopover(false);
+      render();
+      const main = document.getElementById('app-content');
+      if (main) main.scrollTop = 0;
+      updateBibleProgress();
+    }
+
+    function openSiddurZmanim() { state.siddurSubTab = 'zmanim'; switchTab('siddur'); }
+    function changeCity(id) { state.cityId = id; render(); showToast(`${getCity().name} 기준으로 갱신되었습니다.`); }
+    function toggleDarkMode() { state.darkMode = !state.darkMode; document.documentElement.classList.toggle('dark', state.darkMode); render(); }
+    function toggleHolidayBanner() { state.showHolidayBanner = !state.showHolidayBanner; render(); }
+    function shiftWeek(d) { state.weekIndex = Math.max(0, Math.min(TORAH_WEEKS.length - 1, state.weekIndex + d)); render(); }
+    function setWeek(idx) { state.weekIndex = idx; render(); }
+    function jumpToReading(mode) { state.torahMode = mode; switchTab('torah'); }
+    function setTorahMode(mode) { state.torahMode = mode; render(); }
+    function toggleHebrew() { state.showHebrew = !state.showHebrew; render(); }
+    function changeFontSizePx(delta) {
+      state.fontSizePx = Math.max(14, Math.min(22, state.fontSizePx + delta));
+      const popVal = document.getElementById('pop-font-val');
+      if (popVal) popVal.textContent = `${state.fontSizePx}px`;
+      render();
+    }
+    function toggleReaderPopover(force) {
+      const el = document.getElementById('reader-popover');
+      if (!el) return;
+      const show = typeof force === 'boolean' ? force : el.classList.contains('hidden');
+      el.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('pop-font-val').textContent = `${state.fontSizePx}px`;
+        document.getElementById('pop-lh-group').innerHTML = [
+          { v: 1.6, l: '좁게' }, { v: 1.9, l: '보통' }, { v: 2.2, l: '넓게' }
+        ].map(o => `<button type="button" onclick="state.lineHeight=${o.v}; render(); toggleReaderPopover(true);" class="tap-scale py-1.5 rounded-xl text-[11px] font-bold border ${state.lineHeight === o.v ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950 border-transparent' : 'bg-slate-100 dark:bg-midnightBg border-slate-200 dark:border-midnightBorder'}">${o.l}</button>`).join('');
+        const fBtn = document.getElementById('pop-focus-btn');
+        fBtn.textContent = state.focusMode ? 'ON' : 'OFF';
+        fBtn.className = `tap-scale px-2.5 py-1 rounded-full text-[11px] font-bold ${state.focusMode ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-midnightBg text-slate-500'}`;
+      }
+    }
+    function toggleFocusMode() { state.focusMode = !state.focusMode; toggleReaderPopover(false); render(); }
+    function togglePrayerDone(id) {
+      if (state.completedPrayers.includes(id)) state.completedPrayers = state.completedPrayers.filter(x => x !== id);
+      else state.completedPrayers.push(id);
+      safeSave('run_done_prayers_v6', state.completedPrayers);
+      render();
+    }
+    function toggleAlarmKey(key, label) {
+      state.alarms[key] = !state.alarms[key];
+      safeSave('run_alarms_v6', state.alarms);
+      render();
+      showToast(`${label || '알림'} ${state.alarms[key] ? 'ON' : 'OFF'}`);
+    }
+    function toggleCandleEnabled(reopenModal) {
+      state.alarms.candleEnabled = !state.alarms.candleEnabled;
+      safeSave('run_alarms_v6', state.alarms);
+      render();
+      if (reopenModal) openSettingsModal();
+      else showToast(`샤밧 촛불 점화 알림 ${state.alarms.candleEnabled ? 'ON' : 'OFF'}`);
+    }
+    function setCandleLead(min) {
+      state.alarms.candleLeadMin = min;
+      safeSave('run_alarms_v6', state.alarms);
+      openSettingsModal();
+      showToast(`촛불 점화 ${min}분 전 알림 설정 완료`);
+    }
+    function testAlarmPush() {
+      closeModal();
+      const c = getCity();
+      showPushBanner(`[${c.name}] 샤밧 촛불 점화(${c.candleTime}) ${state.alarms.candleLeadMin}분 전입니다. 거룩한 안식일을 준비하세요!`);
+    }
+    function activatePlan(plan) {
+      state.plan = plan;
+      safeSave('run_plan_v6', plan);
+      closeModal();
+      render();
+      showToast(plan === 'pro' ? '👑 RUN PRO 구독이 활성화되었습니다!' : plan === 'adfree' ? '🚫 배너 광고가 영구 제거되었습니다!' : '무료 플랜으로 전환되었습니다.');
+    }
+    function donateTzedakah(amt) {
+      state.tzedakahAmount = (state.tzedakahAmount || 0) + amt;
+      safeSave('run_tzedakah_v6', state.tzedakahAmount);
+      openPaywallModal();
+      showToast(`💛 RUN NGO 체다카 ₩${amt.toLocaleString()} 후원 감사합니다!`);
+    }
+
+    // 오프스크린 캔버스로 여백 자동 크롭 + 흰 배경 투명화 처리
+    function processAndSaveImage(file, storageKey, options, onDone) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const srcW = img.naturalWidth || img.width;
+            const srcH = img.naturalHeight || img.height;
+            const workCanvas = document.createElement('canvas');
+            workCanvas.width = srcW;
+            workCanvas.height = srcH;
+            const wCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+            wCtx.drawImage(img, 0, 0, srcW, srcH);
+
+            let minX = 0, minY = 0, maxX = srcW - 1, maxY = srcH - 1;
+            if (options && options.autoTrim) {
+              const imgData = wCtx.getImageData(0, 0, srcW, srcH);
+              const d = imgData.data;
+              let found = false;
+              let tMinX = srcW, tMinY = srcH, tMaxX = 0, tMaxY = 0;
+
+              for (let y = 0; y < srcH; y++) {
+                for (let x = 0; x < srcW; x++) {
+                  const idx = (y * srcW + x) * 4;
+                  const r = d[idx], g = d[idx + 1], b = d[idx + 2], a = d[idx + 3];
+                  const isNearWhite = r > 242 && g > 242 && b > 242;
+                  if (a > 20 && !isNearWhite) {
+                    found = true;
+                    if (x < tMinX) tMinX = x;
+                    if (x > tMaxX) tMaxX = x;
+                    if (y < tMinY) tMinY = y;
+                    if (y > tMaxY) tMaxY = y;
+                  }
+                  if (options.removeWhiteBg && a > 0 && r > 245 && g > 245 && b > 245) {
+                    d[idx + 3] = 0;
+                  }
+                }
+              }
+              if (options.removeWhiteBg) {
+                wCtx.putImageData(imgData, 0, 0);
+              }
+              if (found) {
+                const pad = 4;
+                minX = Math.max(0, tMinX - pad);
+                minY = Math.max(0, tMinY - pad);
+                maxX = Math.min(srcW - 1, tMaxX + pad);
+                maxY = Math.min(srcH - 1, tMaxY + pad);
+              }
+            }
+
+            const cropW = Math.max(1, maxX - minX + 1);
+            const cropH = Math.max(1, maxY - minY + 1);
+            const maxOutW = (options && options.maxWidth) || 640;
+            let outW = cropW, outH = cropH;
+            if (outW > maxOutW) {
+              outH = Math.round((outH * maxOutW) / outW);
+              outW = maxOutW;
+            }
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = outW;
+            outCanvas.height = outH;
+            const oCtx = outCanvas.getContext('2d');
+            oCtx.clearRect(0, 0, outW, outH);
+            oCtx.drawImage(workCanvas, minX, minY, cropW, cropH, 0, 0, outW, outH);
+
+            const dataUrl = outCanvas.toDataURL('image/png');
+            try { localStorage.setItem(storageKey, dataUrl); } catch (_) {}
+            onDone(dataUrl);
+          } catch (_) {
+            try { localStorage.setItem(storageKey, e.target.result); } catch (_) {}
+            onDone(e.target.result);
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleLogoEditorBar(force) {
+      if (IS_EXPORTED_BUILD) return;
+      const bar = document.getElementById('logo-editor-bar');
+      if (!bar) return;
+      const show = typeof force === 'boolean' ? force : bar.classList.contains('hidden');
+      bar.classList.toggle('hidden', !show);
+      if (show) {
+        const slider = document.getElementById('logo-bar-slider');
+        const val = document.getElementById('logo-bar-size-val');
+        const trimBtn = document.getElementById('logo-trim-toggle');
+        if (slider) slider.value = state.logoSize;
+        if (val) val.textContent = `${state.logoSize}px`;
+        if (trimBtn) {
+          trimBtn.textContent = state.autoTrimLogo ? 'ON' : 'OFF';
+          trimBtn.className = `tap-scale px-2.5 py-0.5 rounded-full text-[10px] font-bold ${state.autoTrimLogo ? 'bg-royalBlue dark:bg-amberGold text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}`;
+        }
+      }
+    }
+
+    function toggleInlineSizeBar() {
+      if (IS_EXPORTED_BUILD) return;
+      state.showInlineSizeBar = !state.showInlineSizeBar;
+      render();
+    }
+
+    function setLogoSize(px) {
+      state.logoSize = Math.max(26, Math.min(76, px));
+      safeSave('run_logo_size_v4', state.logoSize);
+      const barVal = document.getElementById('logo-bar-size-val');
+      const barSlider = document.getElementById('logo-bar-slider');
+      const inlineVal = document.getElementById('inline-logo-size-val');
+      const setVal = document.getElementById('settings-logo-size-val');
+      if (barVal) barVal.textContent = `${state.logoSize}px`;
+      if (barSlider) barSlider.value = state.logoSize;
+      if (inlineVal) inlineVal.textContent = `${state.logoSize}px`;
+      if (setVal) setVal.textContent = `${state.logoSize}px`;
+      const logoSlot = document.getElementById('header-logo-slot');
+      if (logoSlot) {
+        logoSlot.innerHTML = `<div ${!IS_EXPORTED_BUILD ? 'onclick="toggleLogoEditorBar()" title="클릭하여 RUN 로고 설정 열기"' : ''} class="inline-flex items-center ${!IS_EXPORTED_BUILD ? 'cursor-pointer tap-scale' : ''}">${renderRunLogoSvg('header')}</div>`;
+      }
+    }
+
+    function setMenorahSize(px) {
+      state.menorahSize = Math.max(120, Math.min(260, px));
+      safeSave('run_menorah_size_v4', state.menorahSize);
+      const inlineVal = document.getElementById('inline-menorah-size-val');
+      const setVal = document.getElementById('settings-menorah-size-val');
+      if (inlineVal) inlineVal.textContent = `${state.menorahSize}px`;
+      if (setVal) setVal.textContent = `${state.menorahSize}px`;
+      if (state.activeTab === 'home') {
+        const main = document.getElementById('app-content');
+        if (main) {
+          const scrollPos = main.scrollTop;
+          main.innerHTML = renderHome();
+          main.scrollTop = scrollPos;
+          formatLiveClocks();
+        }
+      }
+    }
+
+    function toggleAutoTrimLogo() {
+      state.autoTrimLogo = !state.autoTrimLogo;
+      toggleLogoEditorBar(true);
+      showToast(`여백 자동 제거 & 흰배경 투명화 ${state.autoTrimLogo ? 'ON' : 'OFF'}`);
+    }
+
+    function resetCustomLogo() {
+      state.customLogoUrl = null;
+      state.logoSize = 44;
+      try { localStorage.removeItem('run_logo_img_v4'); } catch (_) {}
+      safeSave('run_logo_size_v4', 44);
+      render();
+      toggleLogoEditorBar(true);
+      showToast('기본 RUN SVG 로고로 복원되었습니다.');
+    }
+
+    function triggerMenorahUpload() {
+      if (IS_EXPORTED_BUILD) return;
+      const input = document.getElementById('menorah-file-input');
+      if (input) input.click();
+    }
+    function handleMenorahUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processAndSaveImage(file, 'run_menorah_img_v4', { autoTrim: true, removeWhiteBg: false, maxWidth: 640 }, (url) => {
+        state.customMenorahUrl = url;
+        render();
+        showToast('✨ 예수아 메노라 PNG가 자동 여백 정리 후 적용되었습니다!');
+      });
+      event.target.value = '';
+    }
+
+    function triggerLogoUpload() {
+      if (IS_EXPORTED_BUILD) return;
+      const input = document.getElementById('logo-file-input');
+      if (input) input.click();
+    }
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processAndSaveImage(file, 'run_logo_img_v4', { autoTrim: state.autoTrimLogo, removeWhiteBg: state.autoTrimLogo, maxWidth: 640 }, (url) => {
+        state.customLogoUrl = url;
+        render();
+        toggleLogoEditorBar(true);
+        showToast('✨ RUN 로고가 여백 자동 제거 후 선명하게 적용되었습니다!');
+      });
+      event.target.value = '';
+    }
+
+    function exportStandaloneHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const modal = clone.querySelector('#modal-root');
+        if (modal) { modal.classList.add('hidden'); modal.innerHTML = ''; }
+        const push = clone.querySelector('#push-banner');
+        if (push) push.classList.add('hidden');
+        const logoBar = clone.querySelector('#logo-editor-bar');
+        if (logoBar) logoBar.classList.add('hidden');
+
+        let html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        html = html.replace(/const\s+IS_EXPORTED_BUILD\s*=\s*false\s*;/, 'const IS_EXPORTED_BUILD = true;');
+        html = html.replace(/const\s+EMBEDDED_MENORAH_DATA_URL\s*=\s*"[^"]*"\s*;/, () => `const EMBEDDED_MENORAH_DATA_URL = ${JSON.stringify(state.customMenorahUrl || '')};`);
+        html = html.replace(/const\s+EMBEDDED_LOGO_DATA_URL\s*=\s*"[^"]*"\s*;/, () => `const EMBEDDED_LOGO_DATA_URL = ${JSON.stringify(state.customLogoUrl || '')};`);
+        html = html.replace(/const\s+EMBEDDED_LOGO_SIZE\s*=\s*\d+\s*;/, `const EMBEDDED_LOGO_SIZE = ${state.logoSize};`);
+        html = html.replace(/const\s+EMBEDDED_MENORAH_SIZE\s*=\s*\d+\s*;/, `const EMBEDDED_MENORAH_SIZE = ${state.menorahSize};`);
+
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'RUN_Shabbat_App.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('📦 완성본(RUN_Shabbat_App.html)이 내보내기 되었습니다!');
+      } catch (e) {
+        showToast('내보내기 중 오류가 발생했습니다.');
+      }
+    }
+
+    function selectBibleBookChapter(bookIdx, ch) {
+      state.selectedBookIdx = bookIdx; state.selectedChapter = ch; state.selectedVerse = null;
+      closeModal(); render();
+      const main = document.getElementById('app-content');
+      if (main) main.scrollTop = 0;
+      updateBibleProgress();
+    }
+    function shiftChapter(delta) {
+      const book = BIBLE_BOOKS[state.selectedBookIdx];
+      let next = state.selectedChapter + delta;
+      if (next < 1) { state.selectedBookIdx = (state.selectedBookIdx - 1 + BIBLE_BOOKS.length) % BIBLE_BOOKS.length; state.selectedChapter = BIBLE_BOOKS[state.selectedBookIdx].c; }
+      else if (next > book.c) { state.selectedBookIdx = (state.selectedBookIdx + 1) % BIBLE_BOOKS.length; state.selectedChapter = 1; }
+      else state.selectedChapter = next;
+      state.selectedVerse = null; render();
+      const main = document.getElementById('app-content');
+      if (main) main.scrollTop = 0;
+      updateBibleProgress();
+    }
+    function selectBibleVerse(id, ref, text) {
+      state.selectedVerse = (state.selectedVerse && state.selectedVerse.id === id) ? null : { id, ref, text };
+      render();
+    }
+    function clearSelectedVerse() { state.selectedVerse = null; render(); }
+    function actionHighlightSelectedVerse() { if (!state.selectedVerse) return; toggleHighlight(state.selectedVerse.id); clearSelectedVerse(); }
+    function actionCopySelectedVerse() { if (!state.selectedVerse) return; copyText(`${state.selectedVerse.ref}\n${state.selectedVerse.text}`, `${state.selectedVerse.ref} 복사 완료`); clearSelectedVerse(); }
+    function actionNoteSelectedVerse() { if (!state.selectedVerse) return; const { ref, text } = state.selectedVerse; clearSelectedVerse(); openNoteEditorModal(ref, `${ref} — ${text}`); }
+    function toggleHighlight(id) {
+      if (state.highlightedVerses.includes(id)) state.highlightedVerses = state.highlightedVerses.filter(x => x !== id);
+      else state.highlightedVerses.push(id);
+      safeSave('run_hl_v6', state.highlightedVerses);
+      render();
+    }
+    function toggleChapterBookmark() {
+      const { book, key } = getBibleChapterVerses();
+      if (state.chapterBookmarks.includes(key)) { state.chapterBookmarks = state.chapterBookmarks.filter(x => x !== key); showToast(`${book.n} ${state.selectedChapter}장 북마크 해제`); }
+      else { state.chapterBookmarks.push(key); showToast(`${book.n} ${state.selectedChapter}장 북마크 저장`); }
+      safeSave('run_bm_v6', state.chapterBookmarks);
+      render();
+    }
+    function copyCurrentTorah() {
+      const d = getActiveTorahData();
+      copyText(`[${d.header}]\n\n` + d.verses.map(v => `${v.ref}\n${v.ko}`).join('\n\n'), '토라/샤밧 말씀이 복사되었습니다.');
+    }
+    function copyCurrentBible() {
+      const { book, verses } = getBibleChapterVerses();
+      copyText(`[${book.n} ${state.selectedChapter}장]\n\n` + verses.map(([n, t]) => `${n}. ${t}`).join('\n'), `${book.n} ${state.selectedChapter}장 전체가 복사되었습니다.`);
+    }
+    function shiftCalMonth(d) { state.calMonthIdx = Math.max(0, Math.min(CALENDAR_MONTHS.length - 1, state.calMonthIdx + d)); state.calSelectedDay = 1; render(); }
+    function toggleIsraelSchedule() { state.isIsraelSchedule = !state.isIsraelSchedule; render(); showToast(state.isIsraelSchedule ? '이스라엘 일정(1일) 적용' : '해외 일정(2일) 적용'); }
+    function saveNewNote() {
+      const parasha = document.getElementById('note-parasha').value.trim() || getWeek().koTitle;
+      const title = document.getElementById('note-title').value.trim() || '샤밧 묵상';
+      const content = document.getElementById('note-content').value.trim();
+      if (!content) { showToast('묵상 내용을 입력해 주세요.'); return; }
+      const now = new Date();
+      const date = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+      state.notes.unshift({ id: Date.now(), parasha, title, content, date });
+      safeSave('run_notes_v6', state.notes);
+      render();
+      openNotesModal();
+      showToast('묵상 노트가 저장되었습니다.');
+    }
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      safeSave('run_notes_v6', state.notes);
+      render();
+      openNotesModal();
+      showToast('노트가 삭제되었습니다.');
+    }
+    function updateBibleProgress() {
+      const main = document.getElementById('app-content');
+      const bar = document.getElementById('bible-progress-bar');
+      if (!main || !bar) return;
+      const maxScroll = main.scrollHeight - main.clientHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.round((main.scrollTop / maxScroll) * 100)) : 100;
+      bar.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 8. 메인 렌더 & 안전한 DOMContentLoaded 초기화
+    // =========================================================================
+
+    function render() {
+      const isBible = state.activeTab === 'bible';
+      const isFocus = isBible && state.focusMode;
+
+      document.getElementById('main-header').classList.toggle('hidden', isFocus);
+      document.getElementById('bottom-chrome').classList.toggle('hidden', isFocus);
+      document.getElementById('exit-focus-btn').classList.toggle('hidden', !isFocus);
+      document.getElementById('bible-sticky-bar').classList.toggle('hidden', !isBible);
+
+      const logoSlot = document.getElementById('header-logo-slot');
+      if (logoSlot) {
+        logoSlot.innerHTML = `<div ${!IS_EXPORTED_BUILD ? 'onclick="toggleLogoEditorBar()" title="클릭하여 RUN 로고 설정 열기"' : ''} class="inline-flex items-center ${!IS_EXPORTED_BUILD ? 'cursor-pointer tap-scale' : ''}">${renderRunLogoSvg('header')}</div>`;
+      }
+
+      document.getElementById('header-note-badge').textContent = state.notes.length;
+      const proBtn = document.getElementById('header-pro-btn');
+      const proLbl = document.getElementById('header-pro-label');
+      if (state.plan === 'pro') {
+        proLbl.textContent = 'PRO';
+        proBtn.className = 'tap-scale px-2.5 py-1.5 rounded-full text-[10px] font-bold border flex items-center gap-1 leading-none bg-amberGold text-slate-950 border-amberGold';
+      } else if (state.plan === 'adfree') {
+        proLbl.textContent = '광고제거';
+        proBtn.className = 'tap-scale px-2.5 py-1.5 rounded-full text-[10px] font-bold border flex items-center gap-1 leading-none bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40';
+      } else {
+        proLbl.textContent = '무료';
+        proBtn.className = 'tap-scale px-2.5 py-1.5 rounded-full text-[10px] font-bold border flex items-center gap-1 leading-none bg-slate-100 dark:bg-midnightBg text-slate-600 dark:text-amberGold border-slate-200 dark:border-amberGold/40';
+      }
+
+      if (isBible) {
+        const { book, key } = getBibleChapterVerses();
+        document.getElementById('bible-bar-label').textContent = `${book.n} ${state.selectedChapter}장`;
+        document.getElementById('bible-bookmark-btn').classList.toggle('border-candleGold', state.chapterBookmarks.includes(key));
+      }
+
+      const vBar = document.getElementById('verse-action-bar');
+      if (isBible && state.selectedVerse) {
+        document.getElementById('verse-action-ref').textContent = state.selectedVerse.ref;
+        vBar.classList.remove('hidden');
+      } else {
+        vBar.classList.add('hidden');
+      }
+
+      document.getElementById('city-select').value = state.cityId;
+      document.getElementById('admob-banner').classList.toggle('hidden', isAdFree());
+
+      const main = document.getElementById('app-content');
+      if (state.activeTab === 'home') main.innerHTML = renderHome();
+      else if (state.activeTab === 'torah') main.innerHTML = renderTorah();
+      else if (state.activeTab === 'bible') main.innerHTML = renderBible();
+      else if (state.activeTab === 'siddur') main.innerHTML = renderSiddur();
+      else if (state.activeTab === 'calendar') main.innerHTML = renderCalendar();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-royalBlue', active && !state.darkMode);
+        btn.classList.toggle('dark:text-amberGold', active);
+        btn.classList.toggle('bg-royalBlue/10', active && !state.darkMode);
+        btn.classList.toggle('dark:bg-amberGold/15', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      formatLiveClocks();
+      if (isBible) setTimeout(updateBibleProgress, 30);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      const main = document.getElementById('app-content');
+      if (main) {
+        main.addEventListener('scroll', () => {
+          if (state.activeTab === 'bible') updateBibleProgress();
+        });
+      }
+      render();
+      setInterval(formatLiveClocks, 1000);
+    });
+  </script>
+</body>
+</html>
